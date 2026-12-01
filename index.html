@@ -112,6 +112,7 @@ textarea{min-height:60px;resize:vertical}
 #iAll{min-height:84px;font-size:17px}
 .main.nomap{grid-template-rows:1fr;grid-template-columns:1fr}.main.nomap .mapw{display:none}
 .main.nomap .side{max-width:760px;width:100%;margin:0 auto}
+.main.nomap .side{transition:padding-top .15s ease}body.bars .main.nomap .side{padding-top:calc(var(--hdrH,60px) + 10px)}
 header h1{font-size:17px}
 .ic{min-width:44px;padding:0 10px;font-size:18px}
 .work{background:var(--ok);color:#fff;padding:0 12px;white-space:nowrap}
@@ -266,7 +267,7 @@ body.bars #bHandle{display:none}
   <h3>7. 완료 · 달력</h3>
   <p>화면 아래 <b>▴ 진행 중 · 완료 · 달력</b>을 눌러요. 탭의 완료 숫자는 오늘 완료한 개수예요. 완료 탭에서 오늘 번 돈과 식비·통행료를 보고, 달력에서 날마다 수입, 근무 시간, 주행거리, 다닌 경로를 볼 수 있어요.</p>
   <h3>7-1. 완료 탭</h3>
-  <p>맨 위 표에 <b>매출 · 지출 · 순이익</b>이 한눈에 나오고, 그 아래 <b>일한 시간·시급·순시급</b>이 나와요. 전기비와 차량 감가는 달린 km로 저절로 계산해 지출에 "자동"으로 들어가요. 충전비는 하루 결산을 안 한 날도 달린 km로 저절로 계산해서 "자동"으로 넣어요. 그 아래에는 지출 기록만 나오고, 완료한 배송 하나하나의 목록은 보여주지 않아요.</p>
+  <p>맨 위 표에 <b>매출 · 지출 · 순이익</b>이 한눈에 나오고, 그 아래 <b>일한 시간·시급·순시급</b>이 나와요. 전기비와 차량 감가는 달린 km로 저절로 계산해 지출에 "자동"으로 들어가요. 충전비는 하루 결산을 안 한 날도 달린 km로 저절로 계산해서 "자동"으로 넣어요. 그 아래에는 지출 기록만 나오고, 완료한 배송 하나하나의 목록은 보여주지 않아요. 위쪽 메뉴 바가 내려오면 내용도 그만큼 아래로 밀려서 가려지지 않아요.</p>
   <h3>7-2. 달력</h3>
   <p>달력이 맨 위에 나오고, 아래에 이달 매출·근무 시간·시간당 매출, <b>지출</b>(누르면 식비·운행 전기비·운행 감가 등이 펼쳐짐), 이달 순수익이 나와요. 날짜를 누르면 그날 매출·근무시간(옆에 작게 시급)·지출·주행 km·순수익과 동선이 보여요.</p>
   <h3>8. 설정</h3>
@@ -294,7 +295,7 @@ body.bars #bHandle{display:none}
   <label>도로 정보가 안 될 때 쓸 평균 속도(km/h)<input id="sSpeed" type="number" min="5" max="90"></label>
   <div class="note">카카오디벨로퍼스 › 플랫폼 키 › JavaScript 키 › JavaScript SDK 도메인에 이 주소를 등록하세요:<br><b id="origin"></b></div>
   <div class="note">로그인하면 합짐·기록·키가 본인 계정 서버에 저장돼 두 폰이 함께 봐요. 로그인 안 하면 이 폰에만 저장돼요.</div>
-  <div class="ver">버전 2026-12-01 v155</div>
+  <div class="ver">버전 2026-12-01 v156</div>
   <div class="btns"><button type="submit" class="pri">저장</button></div>
 </form></dialog>
 
@@ -1483,12 +1484,12 @@ $('bLogout').onclick=()=>{firebase.auth().signOut();toast('로그아웃했어요
 fbInit();
 /* ---------- 위 메뉴 자동 숨김 ---------- */
 let hT=null;
-function showHdr(ms=2500){$('hdr').classList.add('show');document.body.classList.add('bars');clearTimeout(hT);hT=setTimeout(hideHdr,ms)}
+function showHdr(ms=2500){$('hdr').classList.add('show');document.documentElement.style.setProperty('--hdrH',$('hdr').offsetHeight+'px');document.body.classList.add('bars');clearTimeout(hT);hT=setTimeout(hideHdr,ms)}
 function hideHdr(){if(document.querySelector('dialog[open]'))return showHdr(1500);$('hdr').classList.remove('show');document.body.classList.remove('bars')}
 $('hHandle').onclick=()=>showHdr();$('bHandle').onclick=()=>showHdr();document.querySelector('.tabs').addEventListener('click',()=>showHdr());
 $('hdr').addEventListener('click',()=>showHdr());
 /* ---------- 새 버전 자동 확인 ---------- */
-const VER='v155';
+const VER='v156';
 try{document.getElementById('verTag').textContent=VER}catch(e){}
 async function checkUpdate(){
   try{const r=await fetch('./?nocache='+Date.now(),{cache:'no-store'});const t=await r.text();
