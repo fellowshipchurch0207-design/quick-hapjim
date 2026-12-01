@@ -221,7 +221,9 @@ body.bars #bHandle{display:none}
   <label>지금 하이패스 잔액(원)<input id="dayHpIn" type="text" inputmode="numeric" placeholder="예) 28900"></label>
   <div class="row"><label style="flex:1">오늘 식비(원)<input id="dayFood" type="text" inputmode="numeric" placeholder="0"></label><label style="flex:1">주차비(원)<input id="dayPark" type="text" inputmode="numeric" placeholder="0"></label></div>
   <div class="row"><label style="flex:1">기타 경비(원)<input id="dayEtc" type="text" inputmode="numeric" placeholder="0"></label><label style="flex:1">무엇?<input id="dayEtcMemo" placeholder="예) 세차"></label></div>
-  <label>📓 오늘 배운 점 · 기억할 점 (주행 일기)<div class="row"><textarea id="dayNote" rows="3" placeholder="🎤를 누르고 말하세요"></textarea><button type="button" class="dmic" data-note="dayNote">🎤</button></div></label>
+  <div class="aibox"><b>📓 오늘 느낀 점 · 배운 점</b>
+    <div class="row" style="margin-top:6px"><button type="button" class="pri cgo" data-cgo="today" style="flex:1">💬 Claude에게 말하기</button><button type="button" class="ghost" data-cput="dayNote" style="flex:1">📥 Claude 요약 넣기</button></div>
+    <textarea id="dayNote" rows="3" placeholder="Claude가 요약한 글이 여기 들어와요 (직접 써도 돼요)" style="margin-top:6px;width:100%"></textarea></div>
   <div class="daycost" id="dayCost"></div>
   <div class="hint" id="dayKmHint"></div>
   <div class="btns"><button type="button" class="ghost" id="bDaySkip">나중에</button><button class="pri" id="bDaySave">저장하고 끝내기</button></div>
@@ -236,7 +238,7 @@ body.bars #bHandle{display:none}
 <dialog id="dHelp"><div class="dlg help">
   <h2>📖 퀵 합짐 사용법</h2>
   <h3>1. 하루 시작과 끝</h3>
-  <p>그날 <b>첫 합짐을 넣으면 저절로 근무가 시작</b>되고 계기판 주행거리와 <b>하이패스 잔액</b>을 물어봐요. 퇴근 뒤 차를 안 썼다면 <b>"지난번 종료와 같음"</b>에 체크만 하면 두 칸이 채워져요. 일을 다 마치고 목록 맨 끝 집으로 카드의 <b>[🏠 집 도착 · 오늘 끝]</b>을 누르면 근무가 끝나면서 오늘 번 돈·일한 시간·시간당 수입을 보여주고 마감 주행거리·하이패스 잔액·<b>식비·주차비·기타 경비</b>와 <b>📓 오늘 배운 점·기억할 점</b>(🎤로 말하면 적혀요)을 물어봐요. 오늘 달린 km로 <b>전기값</b>(설정의 1kWh 값 ÷ 1kWh로 가는 km, 기본 85원·7km)을 저절로 계산해서, 경비를 다 뺀 <b>남은 돈과 시간당</b>을 보여줘요. 달린 km × <b>차량 감가</b>(기본 1km당 75원, 설정에서 변경)도 계산해서 <b>감가까지 뺀 진짜 남은 돈</b>을 따로 보여줘요. 감가는 실제로 나가는 돈이 아니라서 경비로 기록하지는 않아요. 하이패스는 시작 잔액에서 마칠 때 잔액을 뺀 만큼 그날 통행료 경비로 저절로 기록돼요(중간에 충전했다면 완료 탭 경비에서 고치세요). 메뉴의 ▶ 근무 시작 / ■ 종료로 직접 해도 돼요.</p>
+  <p>그날 <b>첫 합짐을 넣으면 저절로 근무가 시작</b>되고 계기판 주행거리와 <b>하이패스 잔액</b>을 물어봐요. 퇴근 뒤 차를 안 썼다면 <b>"지난번 종료와 같음"</b>에 체크만 하면 두 칸이 채워져요. 일을 다 마치고 목록 맨 끝 집으로 카드의 <b>[🏠 집 도착 · 오늘 끝]</b>을 누르면 근무가 끝나면서 오늘 번 돈·일한 시간·시간당 수입을 보여주고 마감 주행거리·하이패스 잔액·<b>식비·주차비·기타 경비</b>와 <b>📓 오늘 느낀 점·배운 점</b> 칸이 나와요. <b>💬 Claude에게 말하기</b>를 누르면 Claude가 열리고 부탁 글이 미리 채워져 있어요 — 보내기를 누른 뒤 편하게 말하고 마지막에 "끝"이라고 하면 Claude가 2~4줄로 요약해요. 그 답을 길게 눌러 복사하고 앱으로 돌아와 <b>📥 Claude 요약 넣기</b>를 누르면 요약만 저장돼요(말한 원문은 저장 안 함). 오늘 달린 km로 <b>전기값</b>(설정의 1kWh 값 ÷ 1kWh로 가는 km, 기본 85원·7km)을 저절로 계산해서, 경비를 다 뺀 <b>남은 돈과 시간당</b>을 보여줘요. 달린 km × <b>차량 감가</b>(기본 1km당 75원, 설정에서 변경)도 계산해서 <b>감가까지 뺀 진짜 남은 돈</b>을 따로 보여줘요. 감가는 실제로 나가는 돈이 아니라서 경비로 기록하지는 않아요. 하이패스는 시작 잔액에서 마칠 때 잔액을 뺀 만큼 그날 통행료 경비로 저절로 기록돼요(중간에 충전했다면 완료 탭 경비에서 고치세요). 메뉴의 ▶ 근무 시작 / ■ 종료로 직접 해도 돼요.</p>
   <h3>2. 콜 넣기</h3>
   <p>지도 오른쪽 아래 <b>📦+</b> 버튼을 눌러요.</p>
   <ul><li><b>픽업지</b>: 누르자마자 마이크가 켜져요. 픽업지 주소를 말하고 <b>■</b>를 누르면 지도에서 찾고, 노란 <b>🧭 카카오맵으로 픽업지 길안내</b> 버튼이 떠요. 바로 출발하고 싶을 때만 누르세요.</li>
@@ -276,7 +278,7 @@ body.bars #bHandle{display:none}
   <h3>7-1. 완료 탭</h3>
   <p>맨 위 표에 <b>매출 · 지출 · 순이익</b>이 한눈에 나오고, 그 아래 <b>일한 시간·시급</b>이 나와요. 시급 옆 괄호 안 초록 금액은 지출을 뺀 순이익 기준 시급이에요. 전기비와 차량 감가는 달린 km로 저절로 계산해 지출에 저절로 들어가요. 충전비는 하루 결산을 안 한 날도 달린 km로 저절로 계산해서 넣어요. 지출 목록 맨 밑에 <b>총 지출</b>이 나와요. 그 아래에는 지출 기록만 나와요. 잘못 적은 지출은 지출 제목 오른쪽 <b>[수정]</b>을 누르면 금액·메모를 고칠 수 있고, 금액을 비우거나 0으로 하면 지워져요. 다 고치면 <b>[완료]</b>를 누르세요. 그리고 완료한 배송 하나하나의 목록은 보여주지 않아요. 위쪽 메뉴 바가 내려오면 내용이 바 바로 아래부터 시작돼서 가려지지 않아요.</p>
   <h3>7-2. 달력</h3>
-  <p>달력 위에 표 두 개가 나와요. 왼쪽은 <b>이달 매출 · 이달 순수익</b>, 오른쪽은 <b>이달 근무시간 · 이달 이동 km</b>예요. 처음에는 달력 아래에 아무것도 없고, 날짜를 누르면 달력 아래에 그날 매출·지출, 근무시간·주행거리, 순수익(옆 괄호에 순수익 기준 시급)과 동선이 나와요(그날 지출 목록은 따로 안 보여요). 날짜마다 <b>📓 주행 일기</b> 칸이 있어서 그날 배운 점을 보거나 고치고 더 적을 수 있어요(🎤 가능, 칸 밖을 누르면 저장). 일기를 저장하면 말한 원문은 그대로 두고, 그 위에 <b>✨ 오늘 느낀 점</b> 요약이 저절로 붙어요. 처음엔 앱이 핵심 문장을 골라 간단히 요약해요. 더 잘 요약하려면 <b>📓 주행 일기 모아보기</b> 맨 위에서 <b>📋 요약 안 된 일기 복사</b> → Claude 앱에 붙여넣고 보내기 → Claude 답을 복사해 칸에 붙여넣고 <b>📥 요약 넣기</b>를 누르세요(날짜별로 들어가요). 설정에 Claude API 키를 넣으면 이 과정 없이 저절로 AI가 요약해요. 달력 위 <b>📓 주행 일기 모아보기</b>를 누르면 적은 일기가 최근 날짜부터 한꺼번에 나와요. 동선 지도를 누르면 화면 가득 크게 나오고, 오른쪽 위 <b>✕ 닫기</b>로 돌아와요. 동선 줄에는 시간 없이 <b>도시와 동·읍·면</b>만 나오고, 줄을 누르면 자세한 주소와 회사 이름이 펼쳐져요. 동선 순서가 틀렸으면 줄 왼쪽 <b>▲ ▼</b>로 위아래를 바꾸세요. 고친 순서는 저장되고 지도 번호도 같이 바뀌어요.</p>
+  <p>달력 위에 표 두 개가 나와요. 왼쪽은 <b>이달 매출 · 이달 순수익</b>, 오른쪽은 <b>이달 근무시간 · 이달 이동 km</b>예요. 처음에는 달력 아래에 아무것도 없고, 날짜를 누르면 달력 아래에 그날 매출·지출, 근무시간·주행거리, 순수익(옆 괄호에 순수익 기준 시급)과 동선이 나와요(그날 지출 목록은 따로 안 보여요). 날짜마다 <b>📓 주행 일기</b> 칸이 있어서 그날 요약을 보거나 고칠 수 있고, 지난 날도 <b>💬 Claude에게 말하기 → 📥 Claude 요약 넣기</b>로 채울 수 있어요. 직접 쓴 일기는 앱이 간단히 요약해 위에 붙여요. 달력 위 <b>📓 주행 일기 모아보기</b>를 누르면 적은 일기가 최근 날짜부터 한꺼번에 나와요. 동선 지도를 누르면 화면 가득 크게 나오고, 오른쪽 위 <b>✕ 닫기</b>로 돌아와요. 동선 줄에는 시간 없이 <b>도시와 동·읍·면</b>만 나오고, 줄을 누르면 자세한 주소와 회사 이름이 펼쳐져요. 동선 순서가 틀렸으면 줄 왼쪽 <b>▲ ▼</b>로 위아래를 바꾸세요. 고친 순서는 저장되고 지도 번호도 같이 바뀌어요.</p>
   <h3>8. 설정</h3>
   <ul><li><b>몇 분 일찍 도착</b>: 마감·약속보다 몇 분 일찍 닿게 짤지 (지금 5분).</li>
   <li>집 주소, 상하차 시간, 카카오 키, 두 폰 로그인도 여기서 해요.</li>
@@ -303,7 +305,7 @@ body.bars #bHandle{display:none}
   <label>도로 정보가 안 될 때 쓸 평균 속도(km/h)<input id="sSpeed" type="number" min="5" max="90"></label>
   <div class="note">카카오디벨로퍼스 › 플랫폼 키 › JavaScript 키 › JavaScript SDK 도메인에 이 주소를 등록하세요:<br><b id="origin"></b></div>
   <div class="note">로그인하면 합짐·기록·키가 본인 계정 서버에 저장돼 두 폰이 함께 봐요. 로그인 안 하면 이 폰에만 저장돼요.</div>
-  <div class="ver">버전 2026-12-01 v171</div>
+  <div class="ver">버전 2026-12-01 v172</div>
   <div class="btns"><button type="submit" class="pri">저장</button></div>
 </form></dialog>
 
@@ -1052,7 +1054,19 @@ $('fDay').addEventListener('submit',e=>{e.preventDefault();const tk=todayKey(),v
 const hmDur=m=>{m=Math.round(m);return Math.floor(m/60)+'시간 '+(m%60)+'분'};
 // 주행 일기: 날짜마다 배운 점·기억할 점 (hoursFix['N'+날짜]에 저장 → 두 폰 동기화)
 const noteOf=k=>typeof hoursFix['N'+k]==='string'?hoursFix['N'+k]:'';
-function setNote(k,t){t=String(t||'').trim();if(t===noteOf(k))return;if(t)hoursFix['N'+k]=t;else{delete hoursFix['N'+k];delete hoursFix['M'+k]}delete hoursFix['A'+k];saveShifts();toast('주행 일기를 저장했어요');if(t)summarize(k)}
+function setNote(k,t,fromClaude){t=String(t||'').trim();if(t===noteOf(k)&&!fromClaude)return;if(t)hoursFix['N'+k]=t;else delete hoursFix['N'+k];delete hoursFix['M'+k];delete hoursFix['A'+k];
+  if(fromClaude||(t&&/^•/.test(t))){hoursFix['A'+k]=1;saveShifts();toast('주행 일기를 저장했어요');return}  // Claude 요약이면 그대로 (다시 요약 안 함)
+  saveShifts();toast('주행 일기를 저장했어요');if(t)summarize(k)}
+// Claude 앱 열기: 말할 준비가 된 새 대화 (보내기만 누르면 시작)
+document.addEventListener('click',e=>{const b=e.target.closest('[data-cgo]');if(!b)return;e.preventDefault();const k=b.dataset.cgo==='today'?todayKey():b.dataset.cgo;
+  const q='나는 대전에서 퀵 배송을 하는 기사야. '+dlabel(k)+' 일을 마치고 오늘 느낀 점과 배운 점을 이제부터 말로 편하게 얘기할게. 질문은 하지 말고 "응, 말해"라고만 해 줘. 내가 "끝" 또는 "요약해"라고 하면, 내가 말한 내용만으로 오늘 느낀 점·배운 점을 한국어 2~4줄로 요약해 줘. 줄마다 "• "로 시작하고, 요약 말고 다른 말은 붙이지 마.';
+  window.open('https://claude.ai/new?q='+encodeURIComponent(q),'_blank')});
+// Claude 요약 넣기: 복사해 둔 Claude 답을 읽어서 • 줄만 저장
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-cput]');if(!b)return;e.preventDefault();const ta=$(b.dataset.cput);let t='';
+  try{t=await navigator.clipboard.readText()}catch(x){}
+  if(!t){ta.focus();toast('Claude 답을 길게 눌러 복사한 뒤 다시 누르세요 (또는 칸에 붙여넣기)',4000);return}
+  const ls=t.split('\n').map(x=>x.trim()).filter(Boolean),bl=ls.filter(x=>/^[•\-*·]/.test(x)).map(x=>'• '+x.replace(/^[•\-*·]\s*/,''));
+  ta.value=(bl.length?bl:ls).join('\n');const k=ta.id==='dayNote'?todayKey():selDay;if(k){setNote(k,ta.value,true);if(ta.id==='calNote'&&$('calSum'))$('calSum').innerHTML=sumBox(k)}});
 // 요약: 말한 원문은 그대로 두고, 위에 '오늘 느낀 점'을 짧게 (hoursFix['M'+날짜])
 const sumOf=k=>typeof hoursFix['M'+k]==='string'?hoursFix['M'+k]:'';
 function quickSum(t){const F=/(^|\s)(음+|어+|아+|그+|그냥|뭐|막|약간|이제|좀|그러니까|있잖아|진짜)(?=\s|$)/g;
@@ -1066,7 +1080,7 @@ async function summarize(k){const t=noteOf(k);if(!t)return;let out='';
   const ai=!!out;if(!out)out=quickSum(t);if(noteOf(k)!==t)return;hoursFix['M'+k]=out;if(ai)hoursFix['A'+k]=1;saveShifts();if(!$('pCal').hidden&&selDay===k&&$('calSum'))$('calSum').innerHTML=sumBox(k)}
 const sumBox=k=>sumOf(k)?`<div class="nsum"><span>✨ 오늘 느낀 점</span><p>${esc(sumOf(k)).replace(/\n/g,'<br>')}</p></div>`:''
 function diaryHtml(){const ks=Object.keys(hoursFix).filter(x=>/^N\d{4}-/.test(x)&&noteOf(x.slice(1))).map(x=>x.slice(1)).sort().reverse();
-  return ks.length?ks.map(k=>`<div class="dnote"><b>${dlabel(k)}</b>${sumBox(k)}<p class="raw">${esc(noteOf(k)).replace(/\n/g,'<br>')}</p></div>`).join(''):'<div class="empty">아직 적은 주행 일기가 없어요. 하루를 마칠 때나 달력에서 날짜를 눌러 적어 보세요.</div>'}
+  return ks.length?ks.map(k=>`<div class="dnote"><b>${dlabel(k)}</b>${hoursFix['A'+k]&&!sumOf(k)?`<div class="nsum"><span>✨ 오늘 느낀 점</span><p>${esc(noteOf(k)).replace(/\n/g,'<br>')}</p></div>`:sumBox(k)+`<p class="raw">${esc(noteOf(k)).replace(/\n/g,'<br>')}</p>`}</div>`).join(''):'<div class="empty">아직 적은 주행 일기가 없어요. 하루를 마칠 때나 달력에서 날짜를 눌러 적어 보세요.</div>'}
 $('bDiaryClose').onclick=()=>$('dDiary').close();
 // Claude 앱으로 요약: 요약 안 된 일기를 복사 → Claude 답을 붙여넣으면 날짜별로 '오늘 느낀 점'에 넣기
 $('bAiCopy').onclick=async()=>{const ks=Object.keys(hoursFix).filter(x=>/^N\d{4}-/.test(x)).map(x=>x.slice(1)).filter(k=>noteOf(k)&&!hoursFix['A'+k]).sort();
@@ -1160,7 +1174,9 @@ function renderDay(){
     ${(()=>{const c=dayCost(k);return `<div class="mstat"><div><span>매출</span><b>${won(sum)}</b></div><div><span>지출 <small>(식비·전기·감가 등)</small></span><b>-${won(c.total)}</b></div>
       <div><span>근무시간</span><b>${mn>0?hmDur(mn):'-'}</b></div><div><span>주행거리</span><b>${c.km?Math.round(c.km).toLocaleString()+'km':'-'}</b></div>
       <div class="netv" style="grid-column:1/-1"><span>순수익</span><b>${won(sum-c.total)}${mn>=15?` <small class="hrs" style="font-size:14px">(시급 ${won(Math.round((sum-c.total)/(mn/60)))})</small>`:''}</b></div></div>`})()}
-    <b style="margin-top:6px">📓 주행 일기</b><div id="calSum">${sumBox(k)}</div><div class="row"><textarea id="calNote" rows="3" placeholder="이날 배운 점 · 기억할 점 (🎤로 말해도 돼요)">${esc(noteOf(k))}</textarea><button type="button" class="dmic" data-note="calNote">🎤</button></div>
+    <b style="margin-top:6px">📓 주행 일기</b><div id="calSum">${sumBox(k)}</div>
+    <div class="row"><button type="button" class="ghost" data-cgo="${k}" style="flex:1">💬 Claude에게 말하기</button><button type="button" class="ghost" data-cput="calNote" style="flex:1">📥 Claude 요약 넣기</button></div>
+    <textarea id="calNote" rows="3" style="margin-top:6px;width:100%" placeholder="이날 느낀 점 · 배운 점">${esc(noteOf(k))}</textarea>
     ${sh.map(x=>`<div class="shift"><span><b style="color:var(--sub);font-weight:600">근무시간</b> ${hm(new Date(x.start))} ~ ${x.end?hm(new Date(x.end)):'근무 중'} · ${hmDur(((x.end||Date.now())-x.start)/60000)}</span></div>`).join('')}
     <b style="margin-top:6px">이날 동선 <small style="color:var(--sub);font-weight:400">(지도를 누르면 크게)</small></b><div class="dmw" id="dmw"><div id="dayMap"></div><button type="button" class="ghost dmx" id="dmX">✕ 닫기</button></div>
     ${dayEvents(k).map((e,i,a)=>`<div class="shift"><span class="evmv"><button type="button" class="ghost" data-evmv="${e.key}" data-d="-1" ${i?'':'disabled'}>▲</button><button type="button" class="ghost" data-evmv="${e.key}" data-d="1" ${i<a.length-1?'':'disabled'}>▼</button></span><span style="flex:1" class="evt" data-evx="${i}"><b class="dn ${e.t}">${i+1}</b> ${({P:'픽업',D:'배송',R:'복귀',S:'일정'})[e.t]} · ${esc(area(e.pt))} <small style="color:var(--sub)">▾</small><span class="evd" hidden>${evDetail(e)}</span></span><span>${e.t==='D'&&e.j.fee?won(e.j.fee):''}</span></div>`).join('')}`;
@@ -1553,7 +1569,7 @@ function hideHdr(){if(document.querySelector('dialog[open]'))return showHdr(1500
 $('hHandle').onclick=()=>showHdr();$('bHandle').onclick=()=>showHdr();document.querySelector('.tabs').addEventListener('click',()=>showHdr());
 $('hdr').addEventListener('click',()=>showHdr());
 /* ---------- 새 버전 자동 확인 ---------- */
-const VER='v171';
+const VER='v172';
 try{document.getElementById('verTag').textContent=VER}catch(e){}
 async function checkUpdate(){
   try{const r=await fetch('./?nocache='+Date.now(),{cache:'no-store'});const t=await r.text();
