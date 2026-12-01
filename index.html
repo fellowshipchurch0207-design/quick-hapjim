@@ -269,7 +269,7 @@ body.bars #bHandle{display:none}
   <h3>7-1. 완료 탭</h3>
   <p>맨 위 표에 <b>매출 · 지출 · 순이익</b>이 한눈에 나오고, 그 아래 <b>일한 시간·시급</b>이 나와요. 시급 옆 괄호 안 초록 금액은 지출을 뺀 순이익 기준 시급이에요. 전기비와 차량 감가는 달린 km로 저절로 계산해 지출에 "자동"으로 들어가요. 충전비는 하루 결산을 안 한 날도 달린 km로 저절로 계산해서 "자동"으로 넣어요. 그 아래에는 지출 기록만 나오고, 완료한 배송 하나하나의 목록은 보여주지 않아요. 위쪽 메뉴 바가 내려오면 내용이 바 바로 아래부터 시작돼서 가려지지 않아요.</p>
   <h3>7-2. 달력</h3>
-  <p>달력 위에 표 두 개가 나와요. 왼쪽은 <b>이달 매출 · 이달 순수익</b>, 오른쪽은 <b>이달 근무시간 · 이달 이동 km</b>예요. 처음에는 달력 아래에 아무것도 없고, 날짜를 누르면 달력 아래에 그날 매출·근무시간(옆에 작게 시급)·지출·주행 km·순수익과 동선이 나와요(그날 지출 목록은 따로 안 보여요). 동선 지도를 누르면 화면 가득 크게 나오고, 오른쪽 위 <b>✕ 닫기</b>로 돌아와요. 동선 순서가 틀렸으면 줄 왼쪽 <b>▲ ▼</b>로 위아래를 바꾸세요. 고친 순서는 저장되고 지도 번호도 같이 바뀌어요.</p>
+  <p>달력 위에 표 두 개가 나와요. 왼쪽은 <b>이달 매출 · 이달 순수익</b>, 오른쪽은 <b>이달 근무시간 · 이달 이동 km</b>예요. 처음에는 달력 아래에 아무것도 없고, 날짜를 누르면 달력 아래에 그날 매출·근무시간·지출·주행 km·순수익(옆 괄호에 순수익 기준 시급)과 동선이 나와요(그날 지출 목록은 따로 안 보여요). 동선 지도를 누르면 화면 가득 크게 나오고, 오른쪽 위 <b>✕ 닫기</b>로 돌아와요. 동선 순서가 틀렸으면 줄 왼쪽 <b>▲ ▼</b>로 위아래를 바꾸세요. 고친 순서는 저장되고 지도 번호도 같이 바뀌어요.</p>
   <h3>8. 설정</h3>
   <ul><li><b>몇 분 일찍 도착</b>: 마감·약속보다 몇 분 일찍 닿게 짤지 (지금 5분).</li>
   <li>집 주소, 상하차 시간, 카카오 키, 두 폰 로그인도 여기서 해요.</li>
@@ -295,7 +295,7 @@ body.bars #bHandle{display:none}
   <label>도로 정보가 안 될 때 쓸 평균 속도(km/h)<input id="sSpeed" type="number" min="5" max="90"></label>
   <div class="note">카카오디벨로퍼스 › 플랫폼 키 › JavaScript 키 › JavaScript SDK 도메인에 이 주소를 등록하세요:<br><b id="origin"></b></div>
   <div class="note">로그인하면 합짐·기록·키가 본인 계정 서버에 저장돼 두 폰이 함께 봐요. 로그인 안 하면 이 폰에만 저장돼요.</div>
-  <div class="ver">버전 2026-12-01 v162</div>
+  <div class="ver">버전 2026-12-01 v163</div>
   <div class="btns"><button type="submit" class="pri">저장</button></div>
 </form></dialog>
 
@@ -1101,9 +1101,9 @@ function dayBig(on){const w=$('dmw');if(!w||w.classList.contains('big')===on)ret
 function renderDay(){
   const k=selDay,js=dayJobs(k),sum=js.reduce((a,j)=>a+(+j.fee||0),0),mn=dayMin(k),sh=shifts.filter(x=>dkey(x.start)===k);
   $('detail').innerHTML=`<h3>${dlabel(k)}</h3>
-    ${(()=>{const c=dayCost(k);return `<div class="mstat"><div><span>매출</span><b>${won(sum)}</b></div><div><span>근무시간</span><b>${mn>0?hmDur(mn):'-'}${mn>=15?` <small class="hrs">시급 ${won(Math.round(sum/(mn/60)))}</small>`:''}</b></div>
+    ${(()=>{const c=dayCost(k);return `<div class="mstat"><div><span>매출</span><b>${won(sum)}</b></div><div><span>근무시간</span><b>${mn>0?hmDur(mn):'-'}</b></div>
       <div><span>지출 <small>(식비·전기·감가 등)</small></span><b>-${won(c.total)}</b></div><div><span>주행</span><b>${c.km?Math.round(c.km).toLocaleString()+'km':'-'}</b></div>
-      <div class="netv" style="grid-column:1/-1"><span>순수익</span><b>${won(sum-c.total)}</b></div></div>`})()}
+      <div class="netv" style="grid-column:1/-1"><span>순수익</span><b>${won(sum-c.total)}${mn>=15?` <small class="hrs" style="font-size:14px">(시급 ${won(Math.round((sum-c.total)/(mn/60)))})</small>`:''}</b></div></div>`})()}
     ${sh.map(x=>`<div class="shift"><span><b style="color:var(--sub);font-weight:600">근무시간</b> ${hm(new Date(x.start))} ~ ${x.end?hm(new Date(x.end)):'근무 중'} · ${hmDur(((x.end||Date.now())-x.start)/60000)}</span><button type="button" class="ghost" style="min-height:32px;font-size:13px" data-delshift="${x.start}">삭제</button></div>`).join('')}
     <b style="margin-top:6px">이날 동선 <small style="color:var(--sub);font-weight:400">(지도를 누르면 크게)</small></b><div class="dmw" id="dmw"><div id="dayMap"></div><button type="button" class="ghost dmx" id="dmX">✕ 닫기</button></div>
     ${dayEvents(k).map((e,i,a)=>`<div class="shift"><span class="evmv"><button type="button" class="ghost" data-evmv="${e.key}" data-d="-1" ${i?'':'disabled'}>▲</button><button type="button" class="ghost" data-evmv="${e.key}" data-d="1" ${i<a.length-1?'':'disabled'}>▼</button></span><span style="flex:1"><b class="dn ${e.t}">${i+1}</b> ${hm(new Date(e.time))} ${({P:'픽업',D:'배송',R:'복귀',S:'일정'})[e.t]} · ${esc(e.t==='S'?(e.p.title||'일정')+' '+nm(e.pt):nm(e.pt))}</span><span>${e.t==='D'&&e.j.fee?won(e.j.fee):''}</span></div>`).join('')}`;
@@ -1494,7 +1494,7 @@ function hideHdr(){if(document.querySelector('dialog[open]'))return showHdr(1500
 $('hHandle').onclick=()=>showHdr();$('bHandle').onclick=()=>showHdr();document.querySelector('.tabs').addEventListener('click',()=>showHdr());
 $('hdr').addEventListener('click',()=>showHdr());
 /* ---------- 새 버전 자동 확인 ---------- */
-const VER='v162';
+const VER='v163';
 try{document.getElementById('verTag').textContent=VER}catch(e){}
 async function checkUpdate(){
   try{const r=await fetch('./?nocache='+Date.now(),{cache:'no-store'});const t=await r.text();
