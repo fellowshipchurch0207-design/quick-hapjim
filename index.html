@@ -95,7 +95,7 @@ textarea{min-height:60px;resize:vertical}
 .netv{color:var(--ok)}.netv b{font-size:20px}
 .mstat .netv b{color:var(--ok)}.mstat input{padding:6px;font-size:15px;margin-top:2px}
 .expf{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;display:grid;gap:8px;margin-bottom:8px}
-.expt{display:flex;gap:6px}.expt button{flex:1;min-height:40px;background:var(--bg);border:1px solid var(--line)}.expt .on{background:var(--ink);color:var(--bg)}
+.expt{display:flex;gap:6px}.expt button{flex:1;min-height:40px;padding:0 2px;font-size:14px;white-space:nowrap;background:var(--bg);border:1px solid var(--line)}.expt .on{background:var(--ink);color:var(--bg)}
 .expf .row input{padding:9px}.expf #eAmt{flex:1.2}.expf #eMemo{flex:1}
 .exp{display:flex;justify-content:space-between;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 10px;margin-bottom:6px;font-size:14px}
 .exp button{min-height:32px;font-size:12px;padding:0 8px;margin-left:6px}
@@ -264,6 +264,8 @@ body.bars #bHandle{display:none}
   <li><b>🏠 집 도착</b>: 설정에 집 주소를 넣어 두면, 마지막 곳을 마치고 집으로 바로 갈 때 도착 시각과 오늘 총 운행 거리(근무 중 이미 달린 거리 + 지금 위치에서 남은 곳 거쳐 집까지)를 지도 왼쪽 아래 <b>🏠 버튼</b>을 누르면 잠깐 보여줘요.</li></ul>
   <h3>7. 완료 · 달력</h3>
   <p>화면 아래 <b>▴ 진행 중 · 완료 · 달력</b>을 눌러요. 탭의 완료 숫자는 오늘 완료한 개수예요. 완료 탭에서 오늘 번 돈과 식비·통행료를 보고, 달력에서 날마다 수입, 근무 시간, 주행거리, 다닌 경로를 볼 수 있어요. 주행거리에 맞춰 정비 시기도 알려줘요.</p>
+  <h3>7-1. 완료 탭</h3>
+  <p>맨 위에 매출과 함께 <b>일한 시간·시급</b>이 나와요. 아래에 <b>운행 거리, 지출(식비·톨비·충전비·주차·기타), 순수익, 차량 감가, 감가까지 뺀 순수익, 순수익 시급</b>을 보여줘요. 충전비는 하루 결산을 안 한 날도 달린 km로 저절로 계산해서 "자동"으로 넣어요.</p>
   <h3>8. 설정</h3>
   <ul><li><b>몇 분 일찍 도착</b>: 마감·약속보다 몇 분 일찍 닿게 짤지 (지금 5분).</li>
   <li>집 주소, 상하차 시간, 카카오 키, 두 폰 로그인도 여기서 해요.</li>
@@ -289,7 +291,7 @@ body.bars #bHandle{display:none}
   <label>도로 정보가 안 될 때 쓸 평균 속도(km/h)<input id="sSpeed" type="number" min="5" max="90"></label>
   <div class="note">카카오디벨로퍼스 › 플랫폼 키 › JavaScript 키 › JavaScript SDK 도메인에 이 주소를 등록하세요:<br><b id="origin"></b></div>
   <div class="note">로그인하면 합짐·기록·키가 본인 계정 서버에 저장돼 두 폰이 함께 봐요. 로그인 안 하면 이 폰에만 저장돼요.</div>
-  <div class="ver">버전 2026-12-01 v148</div>
+  <div class="ver">버전 2026-12-01 v149</div>
   <div class="btns"><button type="submit" class="pri">저장</button></div>
 </form></dialog>
 
@@ -599,7 +601,8 @@ async function legInfo(a,b,when){if(!cfg.rest)return null;const fut=when-Date.no
     const u=fut?`https://apis-navi.kakaomobility.com/v1/future/directions?origin=${a.lng},${a.lat}&destination=${b.lng},${b.lat}&departure_time=${dt}&summary=false`:`https://apis-navi.kakaomobility.com/v1/directions?origin=${a.lng},${a.lat}&destination=${b.lng},${b.lat}&summary=false`;
     const r=await fetch(u,{headers:{'Authorization':'KakaoAK '+cfg.rest},signal:ac.signal});clearTimeout(tm);const j=await r.json(),rt=j.routes&&j.routes[0];
     let v=null;if(rt&&rt.result_code===0){const path=[];(rt.sections||[]).forEach(sc=>(sc.roads||[]).forEach(rd=>{for(let k=0;k<rd.vertexes.length;k+=2)path.push([rd.vertexes[k+1],rd.vertexes[k]])}));v={min:rt.summary.duration/60,km:rt.summary.distance/1000,path}}legCache[key]=v;return v}catch(e){return null}}
-function drivenToday(){const a=track[todayKey()]||[];let d=0;for(let i=1;i<a.length;i++){const x=hav({lat:a[i-1][0],lng:a[i-1][1]},{lat:a[i][0],lng:a[i][1]});if(x<20)d+=x}return d*1.05}
+function drivenToday(){return trackKm(todayKey())}
+function trackKm(k){const a=track[k]||[];let d=0;for(let i=1;i<a.length;i++){const x=hav({lat:a[i-1][0],lng:a[i-1][1]},{lat:a[i][0],lng:a[i][1]});if(x<20)d+=x}return d*1.05}
 let homeLine=null,homeMk=null;
 function drawHomeLine(){if(homeLine){homeLine.setMap(null);homeLine=null}if(homeMk){homeMk.setMap(null);homeMk=null}if(!homeInfo||!map)return;
   try{const pts=homeInfo.path&&homeInfo.path.length?homeInfo.path.map(p=>new kakao.maps.LatLng(p[0],p[1])):[new kakao.maps.LatLng(homeInfo.from.lat,homeInfo.from.lng),new kakao.maps.LatLng(homeInfo.h.lat,homeInfo.h.lng)];
@@ -879,7 +882,7 @@ const dayExp=k=>expenses.filter(x=>x.day===k);
 const sumAmt=a=>a.reduce((t,x)=>t+(+x.amt||0),0);
 function expForm(){return `<div class="expf"><div class="expt">${EXT.map((t,i)=>`<button type="button" class="${i===0?'on':''}" data-et="${t}">${t}</button>`).join('')}</div>
   <div class="row"><input type="number" inputmode="numeric" id="eAmt" placeholder="금액 (원)"><input id="eMemo" placeholder="메모 (선택)"><button type="button" class="pri" id="eAdd">추가</button></div></div>`}
-function expList(arr){return arr.map(x=>`<div class="exp"><span><b>${x.type}</b> ${esc(x.memo||'')}</span><span>-${won(x.amt)} <button type="button" class="ghost" data-erm="${x.id}">삭제</button></span></div>`).join('')}
+function expList(arr){return arr.map(x=>`<div class="exp"><span><b>${x.type}</b> ${esc(x.memo||'')}</span><span>-${won(x.amt)} ${x.virt?'<small style="color:var(--sub)">자동</small>':`<button type="button" class="ghost" data-erm="${x.id}">삭제</button>`}</span></div>`).join('')}
 /* ---------- 주행거리 + 정비 (아이오닉6) ---------- */
 let odo=LS.get('odo',{}),maint=LS.get('maint',{});
 const saveCar=()=>{LS.set('odo',odo);LS.set('maint',maint);syncPush('car')};
@@ -944,6 +947,7 @@ document.addEventListener('click',e=>{
   const ms=e.target.closest('[data-mset]');if(ms){openMset(ms.dataset.mset)}});
 function openMset(k){const it=MI.find(x=>x.k===k),m=maint[k]||{};$('msTitle').textContent=it.n+' — 마지막으로 한 때';$('msKm').value=m.km??'';$('msDate').value=m.date||'';$('fMset').dataset.k=k;$('dMset').showModal()}
 function renderDone(){
+  try{shifts;track;odo}catch(e){return setTimeout(renderDone,60)} // 시작할 때 아직 준비 안 됐으면 잠깐 뒤에
   const all=jobs.filter(j=>j.state==='done').sort((a,b)=>(b.doneAt||b.id)-(a.doneAt||a.id));
   $('cRun').textContent=jobs.filter(j=>j.state!=='done').length;$('cDone').textContent=all.filter(j=>dkey(j.doneAt||j.id)===dkey(Date.now())).length; // 오늘 완료한 것만
   const now=new Date(),today=dkey(now),monthKey=today.slice(0,7);
@@ -952,15 +956,21 @@ function renderDone(){
   const list=all.filter(inP),sum=list.reduce((a,j)=>a+(+j.fee||0),0),noFee=list.filter(j=>!j.fee).length;
   const pname={today:'오늘',week:'이번 주',month:'이번 달',all:'전체'}[period];
   const inPd=k=>period==='today'?k===today:period==='week'?new Date(k+'T00:00')>=wk:period==='month'?k.startsWith(monthKey):true;
-  const ex=expenses.filter(x=>inPd(x.day)),exSum=sumAmt(ex);
-  const mc=period==='month'?(+(monthCost[monthKey]||{}).charge||0):period==='all'?Object.values(monthCost).reduce((t,m)=>t+(+m.charge||0),0):0;
-  const net=sum-exSum-mc;
-  $('total').innerHTML=`<div class="row2"><span>${pname} 매출</span></div><div class="big">${won(sum)}</div>
-    <div class="nets"><div><span>지출 (식비·톨비·기타)</span><b>-${won(exSum)}</b></div>${period==='month'||period==='all'?`<div><span>충전비</span><b>-${won(mc)}</b></div>`:''}<div class="netv"><span>순수익</span><b>${won(net)}</b></div></div>
-    ${period==='today'||period==='week'?'<div class="row2"><span>충전비는 달 단위라 이번 달·전체에서 빠져요</span></div>':''}
+  // 기간 안의 날마다: 달린 km(계기판 차이, 없으면 기록된 이동 경로) → 전기값(저장 안 된 날은 자동 계산)·감가
+  const days=[...new Set([...list.map(j=>dkey(j.doneAt||j.id)),...shifts.map(x=>dkey(x.start)),...Object.keys(track),...expenses.map(x=>x.day)])].filter(k=>/^\d{4}-/.test(k)&&inPd(k)).sort();
+  const kmOf=k=>{const d=dayKm(k);return d!=null?d:trackKm(k)};let kmSum=0,depSum=0,minSum=0;const autoEx=[];
+  days.forEach(k=>{const km=kmOf(k);kmSum+=km;depSum+=Math.round(km*(cfg.depKm??75));minSum+=dayMin(k);
+    if(km>0&&!expenses.some(x=>x.day===k&&x.auto==='elec'))autoEx.push({id:'a'+k,day:k,type:'충전비',amt:Math.round(km*(+cfg.elecWon||85)/(+cfg.kmKwh||7)),memo:Math.round(km)+'km 자동 계산',virt:1})});
+  const ex=[...expenses.filter(x=>inPd(x.day)),...autoEx],exSum=sumAmt(ex);
+  const hasElec=ex.some(x=>x.type==='충전비');
+  const mc=hasElec?0:period==='month'?(+(monthCost[monthKey]||{}).charge||0):period==='all'?Object.values(monthCost).reduce((t,m)=>t+(+m.charge||0),0):0;
+  const net=sum-exSum-mc,net2=net-depSum,hrs=minSum/60,hr=hrs>=0.25?Math.round(sum/hrs):null,hrN=hrs>=0.25?Math.round(net2/hrs):null;
+  $('total').innerHTML=`<div class="row2"><span>${pname} 매출</span><span>일한 시간 <b>${hmDur(minSum)}</b>${hr!=null?` · 시급 <b>${won(hr)}</b>`:''}</span></div><div class="big">${won(sum)}</div>
+    <div class="nets"><div><span>🚗 운행 거리</span><b>${Math.round(kmSum).toLocaleString()}km</b></div><div><span>지출 (식비·톨비·충전비·주차·기타)</span><b>-${won(exSum)}</b></div>${mc?`<div><span>충전비(달 단위)</span><b>-${won(mc)}</b></div>`:''}<div class="netv"><span>순수익</span><b>${won(net)}</b></div>
+    <div><span>차량 감가 (${Math.round(kmSum)}km × ${cfg.depKm??75}원)</span><b>-${won(depSum)}</b></div><div class="netv"><span>감가까지 뺀 순수익</span><b>${won(net2)}</b></div>${hrN!=null?`<div><span>순수익 시급</span><b>${won(hrN)}</b></div>`:''}</div>
     <div class="row2"><span>완료 <b>${list.length}</b>건</span>${list.length?`<span>건당 평균 <b>${won(Math.round(sum/Math.max(1,list.length-noFee)))}</b></span>`:''}${noFee?`<span style="color:var(--drop)">금액 없는 건 <b>${noFee}</b> — 아래에서 입력</span>`:''}</div>
     <div class="period">${['today','week','month','all'].map(k=>`<button type="button" data-p="${k}" class="${k===period?'on':''}">${{today:'오늘',week:'이번 주',month:'이번 달',all:'전체'}[k]}</button>`).join('')}</div>`;
-  const expHtml=`<div class="day"><span>${period==='today'?'오늘 지출 기록':pname+' 지출'}</span><span>-${won(exSum)}</span></div>${period==='today'?expForm():''}${expList(ex.slice().reverse())}`;
+  const expHtml=`<div class="day"><span>${period==='today'?'오늘 지출 기록':pname+' 지출'} · ${Math.round(kmSum)}km 운행</span><span>-${won(exSum)}</span></div>${period==='today'?expForm():''}${expList(ex.slice().reverse())}${depSum?`<div class="exp"><span><b>차량 감가</b> ${Math.round(kmSum)}km × ${cfg.depKm??75}원 (참고, 실제 지출 아님)</span><span>-${won(depSum)} <small style="color:var(--sub)">자동</small></span></div>`:''}`;
   if(!list.length){$('dlist').innerHTML=expHtml+`<div class="empty">${pname} 완료한 배송이 없어요.</div>`;return}
   const groups={};list.forEach(j=>(groups[dkey(j.doneAt||j.id)]??=[]).push(j));
   $('dlist').innerHTML=Object.entries(groups).map(([k,g])=>`<div class="day"><span>${dlabel(k)}</span><span>${won(g.reduce((a,j)=>a+(+j.fee||0),0))} · ${g.length}건</span></div>`+
@@ -1469,7 +1479,7 @@ function hideHdr(){if(document.querySelector('dialog[open]'))return showHdr(1500
 $('hHandle').onclick=()=>showHdr();$('bHandle').onclick=()=>showHdr();document.querySelector('.tabs').addEventListener('click',()=>showHdr());
 $('hdr').addEventListener('click',()=>showHdr());
 /* ---------- 새 버전 자동 확인 ---------- */
-const VER='v148';
+const VER='v149';
 try{document.getElementById('verTag').textContent=VER}catch(e){}
 async function checkUpdate(){
   try{const r=await fetch('./?nocache='+Date.now(),{cache:'no-store'});const t=await r.text();
