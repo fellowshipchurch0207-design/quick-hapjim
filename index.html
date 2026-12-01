@@ -238,7 +238,7 @@ body.bars #bHandle{display:none}
 <dialog id="dHelp"><div class="dlg help">
   <h2>📖 퀵 합짐 사용법</h2>
   <h3>1. 하루 시작과 끝</h3>
-  <p>그날 <b>첫 합짐을 넣으면 저절로 근무가 시작</b>되고 계기판 주행거리와 <b>하이패스 잔액</b>을 물어봐요. 퇴근 뒤 차를 안 썼다면 <b>"지난번 종료와 같음"</b>에 체크만 하면 두 칸이 채워져요. 일을 다 마치고 목록 맨 끝 집으로 카드의 <b>[🏠 집 도착 · 오늘 끝]</b>을 누르면 근무가 끝나면서 오늘 번 돈·일한 시간·시간당 수입을 보여주고 마감 주행거리·하이패스 잔액·<b>식비·주차비·기타 경비</b>와 <b>📓 오늘 느낀 점·배운 점</b> 칸이 나와요. <b>💬 Claude에게 말하기</b>를 누르면 Claude가 열리고 부탁 글이 미리 채워져 있어요 — 보내기를 누른 뒤 편하게 말하고 마지막에 "끝"이라고 하면 Claude가 2~4줄로 요약해요. 그 답을 길게 눌러 복사하고 앱으로 돌아와 <b>📥 Claude 요약 넣기</b>를 누르면 요약만 저장돼요(말한 원문은 저장 안 함). 오늘 달린 km로 <b>전기값</b>(설정의 1kWh 값 ÷ 1kWh로 가는 km, 기본 85원·7km)을 저절로 계산해서, 경비를 다 뺀 <b>남은 돈과 시간당</b>을 보여줘요. 달린 km × <b>차량 감가</b>(기본 1km당 75원, 설정에서 변경)도 계산해서 <b>감가까지 뺀 진짜 남은 돈</b>을 따로 보여줘요. 감가는 실제로 나가는 돈이 아니라서 경비로 기록하지는 않아요. 하이패스는 시작 잔액에서 마칠 때 잔액을 뺀 만큼 그날 통행료 경비로 저절로 기록돼요(중간에 충전했다면 완료 탭 경비에서 고치세요). 메뉴의 ▶ 근무 시작 / ■ 종료로 직접 해도 돼요.</p>
+  <p>그날 <b>첫 합짐을 넣으면 저절로 근무가 시작</b>되고 계기판 주행거리와 <b>하이패스 잔액</b>을 물어봐요. 퇴근 뒤 차를 안 썼다면 <b>"지난번 종료와 같음"</b>에 체크만 하면 두 칸이 채워져요. 일을 다 마치고 목록 맨 끝 집으로 카드의 <b>[🏠 집 도착 · 오늘 끝]</b>을 누르면 근무가 끝나면서 오늘 번 돈·일한 시간·시간당 수입을 보여주고 마감 주행거리·하이패스 잔액·<b>식비·주차비·기타 경비</b>와 <b>📓 오늘 느낀 점·배운 점</b> 칸이 나와요. <b>💬 Claude에게 말하기</b>를 누르면 Claude가 열리고 부탁 글이 미리 채워져 있어요 — 그 바로 아래에 오늘 느낀 점을 편하게 말하고(🎤) 보내면 Claude가 2~4줄로 요약해요. 그 답을 길게 눌러 복사하고 앱으로 돌아와 <b>📥 Claude 요약 넣기</b>를 누르면 요약만 저장돼요(말한 원문은 저장 안 함). 오늘 달린 km로 <b>전기값</b>(설정의 1kWh 값 ÷ 1kWh로 가는 km, 기본 85원·7km)을 저절로 계산해서, 경비를 다 뺀 <b>남은 돈과 시간당</b>을 보여줘요. 달린 km × <b>차량 감가</b>(기본 1km당 75원, 설정에서 변경)도 계산해서 <b>감가까지 뺀 진짜 남은 돈</b>을 따로 보여줘요. 감가는 실제로 나가는 돈이 아니라서 경비로 기록하지는 않아요. 하이패스는 시작 잔액에서 마칠 때 잔액을 뺀 만큼 그날 통행료 경비로 저절로 기록돼요(중간에 충전했다면 완료 탭 경비에서 고치세요). 메뉴의 ▶ 근무 시작 / ■ 종료로 직접 해도 돼요.</p>
   <h3>2. 콜 넣기</h3>
   <p>지도 오른쪽 아래 <b>📦+</b> 버튼을 눌러요.</p>
   <ul><li><b>픽업지</b>: 누르자마자 마이크가 켜져요. 픽업지 주소를 말하고 <b>■</b>를 누르면 지도에서 찾고, 노란 <b>🧭 카카오맵으로 픽업지 길안내</b> 버튼이 떠요. 바로 출발하고 싶을 때만 누르세요.</li>
@@ -305,7 +305,7 @@ body.bars #bHandle{display:none}
   <label>도로 정보가 안 될 때 쓸 평균 속도(km/h)<input id="sSpeed" type="number" min="5" max="90"></label>
   <div class="note">카카오디벨로퍼스 › 플랫폼 키 › JavaScript 키 › JavaScript SDK 도메인에 이 주소를 등록하세요:<br><b id="origin"></b></div>
   <div class="note">로그인하면 합짐·기록·키가 본인 계정 서버에 저장돼 두 폰이 함께 봐요. 로그인 안 하면 이 폰에만 저장돼요.</div>
-  <div class="ver">버전 2026-12-01 v172</div>
+  <div class="ver">버전 2026-12-01 v173</div>
   <div class="btns"><button type="submit" class="pri">저장</button></div>
 </form></dialog>
 
@@ -1059,7 +1059,8 @@ function setNote(k,t,fromClaude){t=String(t||'').trim();if(t===noteOf(k)&&!fromC
   saveShifts();toast('주행 일기를 저장했어요');if(t)summarize(k)}
 // Claude 앱 열기: 말할 준비가 된 새 대화 (보내기만 누르면 시작)
 document.addEventListener('click',e=>{const b=e.target.closest('[data-cgo]');if(!b)return;e.preventDefault();const k=b.dataset.cgo==='today'?todayKey():b.dataset.cgo;
-  const q='나는 대전에서 퀵 배송을 하는 기사야. '+dlabel(k)+' 일을 마치고 오늘 느낀 점과 배운 점을 이제부터 말로 편하게 얘기할게. 질문은 하지 말고 "응, 말해"라고만 해 줘. 내가 "끝" 또는 "요약해"라고 하면, 내가 말한 내용만으로 오늘 느낀 점·배운 점을 한국어 2~4줄로 요약해 줘. 줄마다 "• "로 시작하고, 요약 말고 다른 말은 붙이지 마.';
+  const q='나는 대전에서 퀵 배송을 하는 기사야. 아래는 '+dlabel(k)+' 일을 마치고 오늘 느낀 점과 배운 점을 편하게 말한 거야(음성 인식이라 군더더기나 오타가 있을 수 있어). 이 내용을 한국어 2~4줄로 간략하게 요약해 줘. 줄마다 "• "로 시작하고, 내가 말하지 않은 내용은 지어내지 말고, 요약 말고 다른 말은 붙이지 마.\n\n';
+
   window.open('https://claude.ai/new?q='+encodeURIComponent(q),'_blank')});
 // Claude 요약 넣기: 복사해 둔 Claude 답을 읽어서 • 줄만 저장
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-cput]');if(!b)return;e.preventDefault();const ta=$(b.dataset.cput);let t='';
@@ -1569,7 +1570,7 @@ function hideHdr(){if(document.querySelector('dialog[open]'))return showHdr(1500
 $('hHandle').onclick=()=>showHdr();$('bHandle').onclick=()=>showHdr();document.querySelector('.tabs').addEventListener('click',()=>showHdr());
 $('hdr').addEventListener('click',()=>showHdr());
 /* ---------- 새 버전 자동 확인 ---------- */
-const VER='v172';
+const VER='v173';
 try{document.getElementById('verTag').textContent=VER}catch(e){}
 async function checkUpdate(){
   try{const r=await fetch('./?nocache='+Date.now(),{cache:'no-store'});const t=await r.text();
