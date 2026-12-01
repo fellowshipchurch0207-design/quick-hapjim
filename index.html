@@ -267,7 +267,7 @@ body.bars #bHandle{display:none}
   <h3>7. 완료 · 달력</h3>
   <p>화면 아래 <b>▴ 진행 중 · 완료 · 달력</b>을 눌러요. 탭의 완료 숫자는 오늘 완료한 개수예요. 완료 탭에서 오늘 번 돈과 식비·통행료를 보고, 달력에서 날마다 수입, 근무 시간, 주행거리, 다닌 경로를 볼 수 있어요.</p>
   <h3>7-1. 완료 탭</h3>
-  <p>맨 위 표에 <b>매출 · 지출 · 순이익</b>이 한눈에 나오고, 그 아래 <b>일한 시간·시급·순시급</b>이 나와요. 전기비와 차량 감가는 달린 km로 저절로 계산해 지출에 "자동"으로 들어가요. 충전비는 하루 결산을 안 한 날도 달린 km로 저절로 계산해서 "자동"으로 넣어요. 그 아래에는 지출 기록만 나오고, 완료한 배송 하나하나의 목록은 보여주지 않아요. 위쪽 메뉴 바가 내려오면 내용도 그만큼 아래로 밀려서 가려지지 않아요.</p>
+  <p>맨 위 표에 <b>매출 · 지출 · 순이익</b>이 한눈에 나오고, 그 아래 <b>일한 시간·시급</b>이 나와요. 시급 옆 괄호 안 초록 금액은 지출을 뺀 순이익 기준 시급이에요. 전기비와 차량 감가는 달린 km로 저절로 계산해 지출에 "자동"으로 들어가요. 충전비는 하루 결산을 안 한 날도 달린 km로 저절로 계산해서 "자동"으로 넣어요. 그 아래에는 지출 기록만 나오고, 완료한 배송 하나하나의 목록은 보여주지 않아요. 위쪽 메뉴 바가 내려오면 내용도 그만큼 아래로 밀려서 가려지지 않아요.</p>
   <h3>7-2. 달력</h3>
   <p>달력 위에 표 두 개가 나와요. 왼쪽은 <b>이달 매출 · 이달 순수익</b>, 오른쪽은 <b>이달 근무시간 · 이달 이동 km</b>예요. 처음에는 달력 아래에 아무것도 없고, 날짜를 누르면 달력 아래에 그날 매출·근무시간(옆에 작게 시급)·지출·주행 km·순수익과 동선이 나와요(그날 지출 목록은 따로 안 보여요).</p>
   <h3>8. 설정</h3>
@@ -295,7 +295,7 @@ body.bars #bHandle{display:none}
   <label>도로 정보가 안 될 때 쓸 평균 속도(km/h)<input id="sSpeed" type="number" min="5" max="90"></label>
   <div class="note">카카오디벨로퍼스 › 플랫폼 키 › JavaScript 키 › JavaScript SDK 도메인에 이 주소를 등록하세요:<br><b id="origin"></b></div>
   <div class="note">로그인하면 합짐·기록·키가 본인 계정 서버에 저장돼 두 폰이 함께 봐요. 로그인 안 하면 이 폰에만 저장돼요.</div>
-  <div class="ver">버전 2026-12-01 v157</div>
+  <div class="ver">버전 2026-12-01 v158</div>
   <div class="btns"><button type="submit" class="pri">저장</button></div>
 </form></dialog>
 
@@ -977,7 +977,7 @@ function renderDone(){
   const mc=hasElec?0:period==='month'?(+(monthCost[monthKey]||{}).charge||0):period==='all'?Object.values(monthCost).reduce((t,m)=>t+(+m.charge||0),0):0;
   const net=sum-exSum-mc,net2=net,hrs=minSum/60,hr=hrs>=0.25?Math.round(sum/hrs):null,hrN=hrs>=0.25?Math.round(net2/hrs):null;
   $('total').innerHTML=`<div class="sum3"><div class="c1"><span>${pname} 매출</span><b>${won(sum)}</b></div><div class="c2"><span>지출</span><b>-${won(exSum+mc)}</b></div><div class="c3"><span>순이익</span><b>${won(net)}</b></div></div>
-    <div class="row2"><span>일한 시간 <b>${hmDur(minSum)}</b></span>${hr!=null?`<span>시급 <b>${won(hr)}</b> · 순 <b style="color:#4ade80">${won(hrN)}</b></span>`:''}</div>
+    <div class="row2"><span>일한 시간 <b>${hmDur(minSum)}</b></span>${hr!=null?`<span>시급 <b>${won(hr)}</b> (<b style="color:#4ade80">${won(hrN)}</b>)</span>`:''}</div>
     <div class="row2"><span>완료 <b>${list.length}</b>건</span>${list.length?`<span>건당 평균 <b>${won(Math.round(sum/Math.max(1,list.length-noFee)))}</b></span>`:''}</div>
     <div class="period">${['today','week','month','all'].map(k=>`<button type="button" data-p="${k}" class="${k===period?'on':''}">${{today:'오늘',week:'이번 주',month:'이번 달',all:'전체'}[k]}</button>`).join('')}</div>`;
   const expHtml=`<div class="day"><span>${period==='today'?'오늘 지출 기록':pname+' 지출'} · ${Math.round(kmSum)}km 운행</span><span>-${won(exSum)}</span></div>${period==='today'?expForm():''}${expList(ex.filter(x=>period==='today'||x.amt>0).slice().reverse())}`;
@@ -1485,7 +1485,7 @@ function hideHdr(){if(document.querySelector('dialog[open]'))return showHdr(1500
 $('hHandle').onclick=()=>showHdr();$('bHandle').onclick=()=>showHdr();document.querySelector('.tabs').addEventListener('click',()=>showHdr());
 $('hdr').addEventListener('click',()=>showHdr());
 /* ---------- 새 버전 자동 확인 ---------- */
-const VER='v157';
+const VER='v158';
 try{document.getElementById('verTag').textContent=VER}catch(e){}
 async function checkUpdate(){
   try{const r=await fetch('./?nocache='+Date.now(),{cache:'no-store'});const t=await r.text();
