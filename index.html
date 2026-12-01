@@ -266,7 +266,7 @@ body.bars #bHandle{display:none}
   <h3>7. 완료 · 달력</h3>
   <p>화면 아래 <b>▴ 진행 중 · 완료 · 달력</b>을 눌러요. 탭의 완료 숫자는 오늘 완료한 개수예요. 완료 탭에서 오늘 번 돈과 식비·통행료를 보고, 달력에서 날마다 수입, 근무 시간, 주행거리, 다닌 경로를 볼 수 있어요.</p>
   <h3>7-1. 완료 탭</h3>
-  <p>맨 위 표에 <b>매출 · 지출 · 순이익</b>이 한눈에 나오고, 그 아래 <b>일한 시간·시급·순시급</b>이 나와요. 전기비와 차량 감가는 달린 km로 저절로 계산해 지출에 "자동"으로 들어가요. 충전비는 하루 결산을 안 한 날도 달린 km로 저절로 계산해서 "자동"으로 넣어요.</p>
+  <p>맨 위 표에 <b>매출 · 지출 · 순이익</b>이 한눈에 나오고, 그 아래 <b>일한 시간·시급·순시급</b>이 나와요. 전기비와 차량 감가는 달린 km로 저절로 계산해 지출에 "자동"으로 들어가요. 충전비는 하루 결산을 안 한 날도 달린 km로 저절로 계산해서 "자동"으로 넣어요. 그 아래에는 지출 기록만 나오고, 완료한 배송 하나하나의 목록은 보여주지 않아요.</p>
   <h3>7-2. 달력</h3>
   <p>달력이 맨 위에 나오고, 아래에 이달 매출·근무 시간·시간당 매출, <b>지출</b>(누르면 식비·운행 전기비·운행 감가 등이 펼쳐짐), 이달 순수익이 나와요. 날짜를 누르면 그날 매출·근무시간(옆에 작게 시급)·지출·주행 km·순수익과 동선이 보여요.</p>
   <h3>8. 설정</h3>
@@ -294,7 +294,7 @@ body.bars #bHandle{display:none}
   <label>도로 정보가 안 될 때 쓸 평균 속도(km/h)<input id="sSpeed" type="number" min="5" max="90"></label>
   <div class="note">카카오디벨로퍼스 › 플랫폼 키 › JavaScript 키 › JavaScript SDK 도메인에 이 주소를 등록하세요:<br><b id="origin"></b></div>
   <div class="note">로그인하면 합짐·기록·키가 본인 계정 서버에 저장돼 두 폰이 함께 봐요. 로그인 안 하면 이 폰에만 저장돼요.</div>
-  <div class="ver">버전 2026-12-01 v154</div>
+  <div class="ver">버전 2026-12-01 v155</div>
   <div class="btns"><button type="submit" class="pri">저장</button></div>
 </form></dialog>
 
@@ -977,16 +977,10 @@ function renderDone(){
   const net=sum-exSum-mc,net2=net,hrs=minSum/60,hr=hrs>=0.25?Math.round(sum/hrs):null,hrN=hrs>=0.25?Math.round(net2/hrs):null;
   $('total').innerHTML=`<div class="sum3"><div class="c1"><span>${pname} 매출</span><b>${won(sum)}</b></div><div class="c2"><span>지출</span><b>-${won(exSum+mc)}</b></div><div class="c3"><span>순이익</span><b>${won(net)}</b></div></div>
     <div class="row2"><span>일한 시간 <b>${hmDur(minSum)}</b></span>${hr!=null?`<span>시급 <b>${won(hr)}</b> · 순 <b style="color:#4ade80">${won(hrN)}</b></span>`:''}</div>
-    <div class="row2"><span>완료 <b>${list.length}</b>건</span>${list.length?`<span>건당 평균 <b>${won(Math.round(sum/Math.max(1,list.length-noFee)))}</b></span>`:''}${noFee?`<span style="color:var(--drop)">금액 없는 건 <b>${noFee}</b> — 아래에서 입력</span>`:''}</div>
+    <div class="row2"><span>완료 <b>${list.length}</b>건</span>${list.length?`<span>건당 평균 <b>${won(Math.round(sum/Math.max(1,list.length-noFee)))}</b></span>`:''}</div>
     <div class="period">${['today','week','month','all'].map(k=>`<button type="button" data-p="${k}" class="${k===period?'on':''}">${{today:'오늘',week:'이번 주',month:'이번 달',all:'전체'}[k]}</button>`).join('')}</div>`;
   const expHtml=`<div class="day"><span>${period==='today'?'오늘 지출 기록':pname+' 지출'} · ${Math.round(kmSum)}km 운행</span><span>-${won(exSum)}</span></div>${period==='today'?expForm():''}${expList(ex.filter(x=>period==='today'||x.amt>0).slice().reverse())}`;
-  if(!list.length){$('dlist').innerHTML=expHtml+`<div class="empty">${pname} 완료한 배송이 없어요.</div>`;return}
-  const groups={};list.forEach(j=>(groups[dkey(j.doneAt||j.id)]??=[]).push(j));
-  $('dlist').innerHTML=Object.entries(groups).map(([k,g])=>`<div class="day"><span>${dlabel(k)}</span><span>${won(g.reduce((a,j)=>a+(+j.fee||0),0))} · ${g.length}건</span></div>`+
-    g.map(j=>`<div class="dj"><div><div class="rt">${esc(nm(j.pick))} → <b>${esc(nm(j.drop))}</b></div><div class="tm">${hm(new Date(j.doneAt||j.id))} 완료${j.cargo?' · '+esc(j.cargo):''}</div></div>
-      <input type="number" inputmode="numeric" value="${j.fee||''}" placeholder="금액" data-fee="${j.id}">
-      <div class="x"><button type="button" class="ghost" data-undo="${j.id}">진행 중으로 되돌리기</button><button type="button" class="ghost" data-rm="${j.id}">삭제</button></div></div>`).join('')).join('');
-  $('dlist').innerHTML=expHtml+$('dlist').innerHTML;
+  $('dlist').innerHTML=expHtml;
 }
 let eType='식비';
 function expClick(e,day){
@@ -1494,7 +1488,7 @@ function hideHdr(){if(document.querySelector('dialog[open]'))return showHdr(1500
 $('hHandle').onclick=()=>showHdr();$('bHandle').onclick=()=>showHdr();document.querySelector('.tabs').addEventListener('click',()=>showHdr());
 $('hdr').addEventListener('click',()=>showHdr());
 /* ---------- 새 버전 자동 확인 ---------- */
-const VER='v154';
+const VER='v155';
 try{document.getElementById('verTag').textContent=VER}catch(e){}
 async function checkUpdate(){
   try{const r=await fetch('./?nocache='+Date.now(),{cache:'no-store'});const t=await r.text();
