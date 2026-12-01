@@ -228,7 +228,7 @@ body.bars #bHandle{display:none}
 <dialog id="dHelp"><div class="dlg help">
   <h2>📖 퀵 합짐 사용법</h2>
   <h3>1. 하루 시작과 끝</h3>
-  <p>그날 <b>첫 합짐을 넣으면 저절로 근무가 시작</b>되고 계기판 주행거리와 <b>하이패스 잔액</b>을 물어봐요. 퇴근 뒤 차를 안 썼다면 <b>"지난번 종료와 같음"</b>에 체크만 하면 두 칸이 채워져요. 일을 다 마치고 목록 맨 끝 집으로 카드의 <b>[🏠 집 도착 · 오늘 끝]</b>을 누르면 근무가 끝나면서 오늘 번 돈·일한 시간·시간당 수입을 보여주고 마감 주행거리·하이패스 잔액·<b>식비·주차비·기타 경비</b>를 물어봐요. 오늘 달린 km로 <b>전기값</b>(설정의 1kWh 값 ÷ 1kWh로 가는 km, 기본 85원·7km)을 저절로 계산해서, 경비를 다 뺀 <b>남은 돈과 시간당</b>을 보여줘요. 하이패스는 시작 잔액에서 마칠 때 잔액을 뺀 만큼 그날 통행료 경비로 저절로 기록돼요(중간에 충전했다면 완료 탭 경비에서 고치세요). 메뉴의 ▶ 근무 시작 / ■ 종료로 직접 해도 돼요.</p>
+  <p>그날 <b>첫 합짐을 넣으면 저절로 근무가 시작</b>되고 계기판 주행거리와 <b>하이패스 잔액</b>을 물어봐요. 퇴근 뒤 차를 안 썼다면 <b>"지난번 종료와 같음"</b>에 체크만 하면 두 칸이 채워져요. 일을 다 마치고 목록 맨 끝 집으로 카드의 <b>[🏠 집 도착 · 오늘 끝]</b>을 누르면 근무가 끝나면서 오늘 번 돈·일한 시간·시간당 수입을 보여주고 마감 주행거리·하이패스 잔액·<b>식비·주차비·기타 경비</b>를 물어봐요. 오늘 달린 km로 <b>전기값</b>(설정의 1kWh 값 ÷ 1kWh로 가는 km, 기본 85원·7km)을 저절로 계산해서, 경비를 다 뺀 <b>남은 돈과 시간당</b>을 보여줘요. 달린 km × <b>차량 감가</b>(기본 1km당 75원, 설정에서 변경)도 계산해서 <b>감가까지 뺀 진짜 남은 돈</b>을 따로 보여줘요. 감가는 실제로 나가는 돈이 아니라서 경비로 기록하지는 않아요. 하이패스는 시작 잔액에서 마칠 때 잔액을 뺀 만큼 그날 통행료 경비로 저절로 기록돼요(중간에 충전했다면 완료 탭 경비에서 고치세요). 메뉴의 ▶ 근무 시작 / ■ 종료로 직접 해도 돼요.</p>
   <h3>2. 콜 넣기</h3>
   <p>지도 오른쪽 아래 <b>📦+</b> 버튼을 눌러요.</p>
   <ul><li><b>픽업지</b>: 누르자마자 마이크가 켜져요. 픽업지 주소를 말하고 <b>■</b>를 누르면 지도에서 찾고, 노란 <b>🧭 카카오맵으로 픽업지 길안내</b> 버튼이 떠요. 바로 출발하고 싶을 때만 누르세요.</li>
@@ -284,11 +284,12 @@ body.bars #bHandle{display:none}
   <label>GPS가 안 될 때 쓸 출발지 (예: 집이나 차고지 주소)<input id="sHome" autocomplete="off"></label>
   <label>약속·픽업·배송 마감보다 몇 분 일찍 도착할까요?(분)<input id="sPbuf" type="number" min="0" max="60"></label>
   <div class="row"><label style="flex:1">전기 1kWh 값(원)<input id="sElecWon" type="number" inputmode="decimal"></label><label style="flex:1">1kWh로 가는 km<input id="sKmKwh" type="number" inputmode="decimal" step="0.1"></label></div>
+  <label>차량 감가 1km당(원) — 아이오닉6 롱레인지 RWD 프레스티지 2023 중고 시세 기준<input id="sDep" type="number" inputmode="numeric"></label>
   <label>한 곳 상하차 시간(분)<input id="sDwell" type="number" min="0" max="60"></label>
   <label>도로 정보가 안 될 때 쓸 평균 속도(km/h)<input id="sSpeed" type="number" min="5" max="90"></label>
   <div class="note">카카오디벨로퍼스 › 플랫폼 키 › JavaScript 키 › JavaScript SDK 도메인에 이 주소를 등록하세요:<br><b id="origin"></b></div>
   <div class="note">로그인하면 합짐·기록·키가 본인 계정 서버에 저장돼 두 폰이 함께 봐요. 로그인 안 하면 이 폰에만 저장돼요.</div>
-  <div class="ver">버전 2026-12-01 v146</div>
+  <div class="ver">버전 2026-12-01 v147</div>
   <div class="btns"><button type="submit" class="pri">저장</button></div>
 </form></dialog>
 
@@ -1010,11 +1011,11 @@ let eSeq=0;
 function dayNums(){const tk=todayKey(),js=dayJobs(tk),earn=js.reduce((a,j)=>a+(+j.fee||0),0),min=dayMin(tk),st=+odo['S'+tk]||0,n=v=>hpVal(v)||0;
   const end=n($('dayKmIn').value),km=st&&end>=st?end-st:drivenToday(),elec=Math.round(km*(+cfg.elecWon||85)/(+cfg.kmKwh||7));
   const hs=+odo['HS'+tk]||0,he=hpVal($('dayHpIn').value),tollOther=expenses.filter(x=>x.day===tk&&x.type==='톨비'&&x.auto!=='hipass').reduce((a,x)=>a+x.amt,0),toll=tollOther+(hs&&he!=null&&hs>=he?hs-he:expenses.filter(x=>x.day===tk&&x.auto==='hipass').reduce((a,x)=>a+x.amt,0));
-  const food=n($('dayFood').value),park=n($('dayPark').value),etc=n($('dayEtc').value),cost=food+park+etc+toll+elec,net=earn-cost;
-  return{tk,js,earn,min,km,elec,toll,food,park,etc,cost,net,hr:min>=15?Math.round(net/(min/60)):null}}
+  const food=n($('dayFood').value),park=n($('dayPark').value),etc=n($('dayEtc').value),cost=food+park+etc+toll+elec,net=earn-cost,dep=Math.round(km*(cfg.depKm??75)),net2=net-dep;
+  return{tk,js,earn,min,km,elec,toll,food,park,etc,cost,net,dep,net2,hr:min>=15?Math.round(net/(min/60)):null,hr2:min>=15?Math.round(net2/(min/60)):null}}
 function daySumUpd(){const d=dayNums();
   $('daySum').innerHTML=`<div><span>오늘 번 돈</span><b>${won(d.earn)}</b></div><div><span>완료한 콜</span><b>${d.js.length}건</b></div><div><span>일한 시간</span><b>${hmDur(d.min)}</b></div><div><span>오늘 달린 거리</span><b>${Math.round(d.km)}km</b></div>`;
-  $('dayCost').innerHTML=`<div>⚡ 전기값 ${won(d.elec)} <small>(${Math.round(d.km)}km × ${cfg.elecWon??85}원 ÷ ${cfg.kmKwh??7}km)</small></div><div>🛣 톨비 ${won(d.toll)} · 🍚 식비 ${won(d.food)} · 🅿 주차 ${won(d.park)} · 기타 ${won(d.etc)}</div><div class="net">경비 합계 <b>${won(d.cost)}</b> → 남은 돈 <b class="g">${won(d.net)}</b>${d.hr!=null?` · 시간당 <b class="g">${won(d.hr)}</b>`:''}</div>`}
+  $('dayCost').innerHTML=`<div>⚡ 전기값 ${won(d.elec)} <small>(${Math.round(d.km)}km × ${cfg.elecWon??85}원 ÷ ${cfg.kmKwh??7}km)</small></div><div>🛣 톨비 ${won(d.toll)} · 🍚 식비 ${won(d.food)} · 🅿 주차 ${won(d.park)} · 기타 ${won(d.etc)}</div><div class="net">경비 합계 <b>${won(d.cost)}</b> → 남은 돈 <b class="g">${won(d.net)}</b>${d.hr!=null?` · 시간당 <b class="g">${won(d.hr)}</b>`:''}</div><div>🚗 차량 감가 ${won(d.dep)} <small>(${Math.round(d.km)}km × ${cfg.depKm??75}원)</small></div><div class="net">감가까지 뺀 진짜 남은 돈 <b class="g">${won(d.net2)}</b>${d.hr2!=null?` · 시간당 <b class="g">${won(d.hr2)}</b>`:''}</div>`}
 ['dayKmIn','dayHpIn','dayFood','dayPark','dayEtc'].forEach(id=>$(id).addEventListener('input',daySumUpd));
 $('bDaySkip').onclick=()=>$('dDay').close();
 $('fDay').addEventListener('submit',e=>{e.preventDefault();const tk=todayKey(),v=+String($('dayKmIn').value).replace(/[^\d.]/g,'');
@@ -1022,7 +1023,7 @@ $('fDay').addEventListener('submit',e=>{e.preventDefault();const tk=todayKey(),v
   const hp=hpVal($('dayHpIn').value);if(hp!=null){odo['HE'+tk]=hp;saveCar();hpToll(tk)}
   {const d=dayNums();expenses=expenses.filter(x=>!(x.day===tk&&/^day-|^elec$/.test(x.auto||'')));const add=(t,a,m)=>{if(a>0)expenses.push({id:Date.now()*10+(++eSeq%10),day:tk,type:t,amt:a,memo:m||'',auto:t==='충전비'?'elec':'day-'+t})};
    add('식비',d.food);add('주차비',d.park);add('기타',d.etc,$('dayEtcMemo').value.trim());add('충전비',d.elec,Math.round(d.km)+'km 자동 계산');saveExp();
-   toast('오늘 남은 돈 '+won(d.net)+(d.hr!=null?' · 시간당 '+won(d.hr):''),5000)}
+   toast('오늘 남은 돈 '+won(d.net)+' · 감가까지 빼면 '+won(d.net2)+(d.hr2!=null?' (시간당 '+won(d.hr2)+')':''),6000)}
   $('dDay').close();if(!$('pCal').hidden)renderCal()});
 const hmDur=m=>{m=Math.round(m);return Math.floor(m/60)+'시간 '+(m%60)+'분'};
 function workBtn(){const o=openShift(),b=$('bWork');$('hDot')&&$('hDot').classList.toggle('on',!!o);
@@ -1334,7 +1335,7 @@ $('dAdd').addEventListener('close',()=>{if(rec)rec.abort()});
 document.querySelectorAll('.clr').forEach(b=>b.addEventListener('click',()=>{const el=$(b.dataset.for);el.value='';el.focus();const f=$(b.dataset.for==='iPick'?'fPick':'fDrop');f.textContent='';found[b.dataset.for==='iPick'?'pick':'drop']=null;saveDraft()}));
 
 /* ---------- 설정 ---------- */
-function openSet(){$('sPbuf').value=cfg.pbuf??5;$('sElecWon').value=cfg.elecWon??85;$('sKmKwh').value=cfg.kmKwh??7;$('sHome').value=cfg.home||'';$('sJs').value=cfg.js;$('sRest').value=cfg.rest;$('sDwell').value=cfg.dwell;$('sSpeed').value=cfg.speed;$('dSet').showModal()}
+function openSet(){$('sPbuf').value=cfg.pbuf??5;$('sElecWon').value=cfg.elecWon??85;$('sKmKwh').value=cfg.kmKwh??7;$('sDep').value=cfg.depKm??75;$('sHome').value=cfg.home||'';$('sJs').value=cfg.js;$('sRest').value=cfg.rest;$('sDwell').value=cfg.dwell;$('sSpeed').value=cfg.speed;$('dSet').showModal()}
 $('bSet').onclick=openSet;
 // 눌렀다는 느낌: 누르는 순간 잠깐 색·크기 변화 + 갤럭시는 짧은 진동 (다시 그려져 버튼이 사라져도 보이게)
 document.addEventListener('pointerdown',e=>{const b=e.target.closest('button,a.nav,.ibtn');if(!b||b.disabled)return;b.classList.add('press');setTimeout(()=>b.classList.remove('press'),180);
@@ -1342,7 +1343,7 @@ document.addEventListener('pointerdown',e=>{const b=e.target.closest('button,a.n
 document.addEventListener('touchstart',()=>{},{passive:true});
 $('bHelp').onclick=()=>$('dHelp').showModal();$('bHelpClose').onclick=()=>$('dHelp').close();
 $('fSet').addEventListener('submit',e=>{e.preventDefault();
-  const hadJs=cfg.js;cfg={js:$('sJs').value.trim(),rest:$('sRest').value.trim(),dwell:+$('sDwell').value||0,speed:+$('sSpeed').value||28,home:$('sHome').value.trim(),pb5:1,elecWon:+$('sElecWon').value||85,kmKwh:+$('sKmKwh').value||7,pbuf:$('sPbuf').value===''?5:+$('sPbuf').value};
+  const hadJs=cfg.js;cfg={js:$('sJs').value.trim(),rest:$('sRest').value.trim(),dwell:+$('sDwell').value||0,speed:+$('sSpeed').value||28,home:$('sHome').value.trim(),pb5:1,elecWon:+$('sElecWon').value||85,kmKwh:+$('sKmKwh').value||7,depKm:$('sDep').value===''?75:+$('sDep').value,pbuf:$('sPbuf').value===''?5:+$('sPbuf').value};
   LS.set('cfg',cfg);syncPush('cfg');$('dSet').close();
   if(cfg.js!==hadJs)location.reload();else recalc();
 });
@@ -1468,7 +1469,7 @@ function hideHdr(){if(document.querySelector('dialog[open]'))return showHdr(1500
 $('hHandle').onclick=()=>showHdr();$('bHandle').onclick=()=>showHdr();document.querySelector('.tabs').addEventListener('click',()=>showHdr());
 $('hdr').addEventListener('click',()=>showHdr());
 /* ---------- 새 버전 자동 확인 ---------- */
-const VER='v146';
+const VER='v147';
 try{document.getElementById('verTag').textContent=VER}catch(e){}
 async function checkUpdate(){
   try{const r=await fetch('./?nocache='+Date.now(),{cache:'no-store'});const t=await r.text();
