@@ -217,6 +217,7 @@ body.bars #bHandle{display:none}
   <div class="daysum" id="daySum"></div>
   <label>근무 시간 (고칠 수 있어요)<div class="row"><input id="dayT1" type="time" style="flex:1"><span style="align-self:center">~</span><input id="dayT2" type="time" style="flex:1"></div></label>
   <label>지금 계기판 주행거리(km)<input id="dayKmIn" type="text" inputmode="numeric" placeholder="예) 45380"></label>
+  <label>오늘 달린 거리(km) — 틀리면 고치세요<input id="dayDrv" type="text" inputmode="decimal" placeholder="자동 계산"></label>
   <label>지금 하이패스 잔액(원)<input id="dayHpIn" type="text" inputmode="numeric" placeholder="예) 28900"></label>
   <div class="row"><label style="flex:1">오늘 식비(원)<input id="dayFood" type="text" inputmode="numeric" placeholder="0"></label><label style="flex:1">주차비(원)<input id="dayPark" type="text" inputmode="numeric" placeholder="0"></label></div>
   <div class="row"><label style="flex:1">기타 경비(원)<input id="dayEtc" type="text" inputmode="numeric" placeholder="0"></label><label style="flex:1">무엇?<input id="dayEtcMemo" placeholder="예) 세차"></label></div>
@@ -237,7 +238,7 @@ body.bars #bHandle{display:none}
 <dialog id="dHelp"><div class="dlg help">
   <h2>📖 퀵 합짐 사용법</h2>
   <h3>1. 하루 시작과 끝</h3>
-  <p>그날 <b>첫 합짐을 넣으면 저절로 근무가 시작</b>되고 계기판 주행거리와 <b>오늘 출발지</b>(🏠 대전 집 · ⛪ 아지트 사귐 · 📍 지금 있는 곳 중 하나를 누르기)와 <b>오늘 끝나는 곳</b>(🏠 대전 집 · ⛪ 아지트 사귐)을 물어요. 고른 출발지에서 떠나는 걸로 순서와 시간을 계산하고, 그곳에 도착하거나 첫 픽업을 하면 그때부터는 실제 내 위치로 계산해요. 두 번째 출발지는 <b>⛪ 아지트 사귐(안곡로 203)</b>으로 들어가 있고, 설정에서 바꿀 수 있어요. 그리고 <b>하이패스 잔액</b>을 물어봐요. 퇴근 뒤 차를 안 썼다면 <b>"지난번 종료와 같음"</b>에 체크만 하면 두 칸이 채워져요. 일을 다 마치고 목록 맨 끝 집으로 카드의 <b>[🏠 집 도착 · 오늘 끝]</b>을 누르면 근무가 끝나면서 오늘 번 돈·일한 시간·시간당 수입을 보여주고 <b>근무 시간</b>(시작 ~ 끝 시각, 틀렸으면 고치기)·마감 주행거리·하이패스 잔액·<b>식비·주차비·기타 경비</b>와 <b>📓 오늘 느낀 점·배운 점</b> 칸이 나와요. <b>💬 Claude에게 말하기</b>를 누르면 Claude가 열리고 부탁 글이 미리 채워져 있어요 — 그 바로 아래에 오늘 느낀 점을 편하게 말하고(🎤) 보내면 Claude가 2~4줄로 요약해요. 그 답을 길게 눌러 복사하고 앱으로 돌아와 <b>📥 Claude 요약 넣기</b>를 누르면 요약만 저장돼요(말한 원문은 저장 안 함). 오늘 달린 km로 <b>전기값</b>(설정의 1kWh 값 ÷ 1kWh로 가는 km, 기본 85원·7km)을 저절로 계산해서, 경비를 다 뺀 <b>남은 돈과 시간당</b>을 보여줘요. 달린 km × <b>차량 감가</b>(기본 1km당 75원, 설정에서 변경)도 계산해서 <b>감가까지 뺀 진짜 남은 돈</b>을 따로 보여줘요. 감가는 실제로 나가는 돈이 아니라서 경비로 기록하지는 않아요. 하이패스는 시작 잔액에서 마칠 때 잔액을 뺀 만큼 그날 통행료 경비로 저절로 기록돼요(중간에 충전했다면 완료 탭 경비에서 고치세요). 메뉴의 ▶ 근무 시작 / ■ 종료로 직접 해도 돼요.</p>
+  <p>그날 <b>첫 합짐을 넣으면 저절로 근무가 시작</b>되고 계기판 주행거리와 <b>오늘 출발지</b>(🏠 대전 집 · ⛪ 아지트 사귐 · 📍 지금 있는 곳 중 하나를 누르기)와 <b>오늘 끝나는 곳</b>(🏠 대전 집 · ⛪ 아지트 사귐)을 물어요. 고른 출발지에서 떠나는 걸로 순서와 시간을 계산하고, 그곳에 도착하거나 첫 픽업을 하면 그때부터는 실제 내 위치로 계산해요. 두 번째 출발지는 <b>⛪ 아지트 사귐(안곡로 203)</b>으로 들어가 있고, 설정에서 바꿀 수 있어요. 그리고 <b>하이패스 잔액</b>을 물어봐요. 퇴근 뒤 차를 안 썼다면 <b>"지난번 종료와 같음"</b>에 체크만 하면 두 칸이 채워져요. 일을 다 마치고 목록 맨 끝 집으로 카드의 <b>[🏠 집 도착 · 오늘 끝]</b>을 누르면 근무가 끝나면서 오늘 번 돈·일한 시간·시간당 수입을 보여주고 <b>근무 시간</b>(시작 ~ 끝 시각, 틀렸으면 고치기)·마감 주행거리·<b>오늘 달린 거리</b>(자동으로 계산돼 들어가고, 틀리면 직접 고치기 — 전기값·감가도 그 km로 다시 계산)·하이패스 잔액·<b>식비·주차비·기타 경비</b>와 <b>📓 오늘 느낀 점·배운 점</b> 칸이 나와요. <b>💬 Claude에게 말하기</b>를 누르면 Claude가 열리고 부탁 글이 미리 채워져 있어요 — 그 바로 아래에 오늘 느낀 점을 편하게 말하고(🎤) 보내면 Claude가 2~4줄로 요약해요. 그 답을 길게 눌러 복사하고 앱으로 돌아와 <b>📥 Claude 요약 넣기</b>를 누르면 요약만 저장돼요(말한 원문은 저장 안 함). 오늘 달린 km로 <b>전기값</b>(설정의 1kWh 값 ÷ 1kWh로 가는 km, 기본 85원·7km)을 저절로 계산해서, 경비를 다 뺀 <b>남은 돈과 시간당</b>을 보여줘요. 달린 km × <b>차량 감가</b>(기본 1km당 75원, 설정에서 변경)도 계산해서 <b>감가까지 뺀 진짜 남은 돈</b>을 따로 보여줘요. 감가는 실제로 나가는 돈이 아니라서 경비로 기록하지는 않아요. 하이패스는 시작 잔액에서 마칠 때 잔액을 뺀 만큼 그날 통행료 경비로 저절로 기록돼요(중간에 충전했다면 완료 탭 경비에서 고치세요). 메뉴의 ▶ 근무 시작 / ■ 종료로 직접 해도 돼요.</p>
   <h3>2. 콜 넣기</h3>
   <p>지도 오른쪽 맨 아래 <b>📦+</b> 버튼을 눌러요. 지도 오른쪽 버튼은 위에서부터 <b>🏠 집 도착 · 💰 오늘 수입 · 내 위치 · 반경 · 📅 일정 추가 · 📦 합짐 추가</b> 순서예요.</p>
   <ul><li><b>픽업지</b>: 누르자마자 마이크가 켜져요. 픽업지 주소를 말하고 <b>■</b>를 누르면 지도에서 찾고, 노란 <b>🧭 카카오맵으로 픽업지 길안내</b> 버튼이 떠요. 바로 출발하고 싶을 때만 누르세요.</li>
@@ -277,7 +278,7 @@ body.bars #bHandle{display:none}
   <h3>7-1. 완료 탭</h3>
   <p>맨 위 표에 <b>매출 · 지출 · 순이익</b>이 한눈에 나오고, 그 아래 <b>일한 시간·시급</b>이 나와요. 시급 옆 괄호 안 초록 금액은 지출을 뺀 순이익 기준 시급이에요. 전기비와 차량 감가는 달린 km로 저절로 계산해 지출에 저절로 들어가요. 충전비는 하루 결산을 안 한 날도 달린 km로 저절로 계산해서 넣어요. 지출 목록 맨 밑에 <b>총 지출</b>이 나와요. 그 아래에는 지출 기록만 나와요. 잘못 적은 지출은 지출 제목 오른쪽 <b>[수정]</b>을 누르면 금액·메모를 고칠 수 있고, 금액을 비우거나 0으로 하면 지워져요. 다 고치면 <b>[완료]</b>를 누르세요. 그리고 완료한 배송 하나하나의 목록은 보여주지 않아요. 위쪽 메뉴 바가 내려오면 내용이 바 바로 아래부터 시작돼서 가려지지 않아요.</p>
   <h3>7-2. 달력</h3>
-  <p>달력 위에 표 두 개가 나와요. 왼쪽은 <b>이달 매출 · 이달 순수익</b>, 오른쪽은 <b>이달 근무시간 · 이달 이동 km</b>예요. 처음에는 달력 아래에 아무것도 없고, 날짜를 누르면 달력 아래에 그날 매출·지출, 근무시간·주행거리, 순수익(옆 괄호에 순수익 기준 시급)과 동선이 나와요(그날 지출 목록은 따로 안 보여요). 날짜마다 <b>📓 주행 일기</b> 칸이 있어서 그날 요약을 보거나 고칠 수 있고, 지난 날도 <b>💬 Claude에게 말하기 → 📥 Claude 요약 넣기</b>로 채울 수 있어요. 직접 쓴 일기는 앱이 간단히 요약해 위에 붙여요. 달력 위 <b>📓 주행 일기 모아보기</b>를 누르면 적은 일기가 최근 날짜부터 한꺼번에 나와요. 동선 지도를 누르면 화면 가득 크게 나오고, 오른쪽 위 <b>✕ 닫기</b>로 돌아와요. 동선 줄에는 시간 없이 <b>도시와 동·읍·면</b>만 나오고, 줄을 누르면 자세한 주소와 회사 이름이 펼쳐져요. 동선 순서가 틀렸으면 줄 왼쪽 <b>▲ ▼</b>로 위아래를 바꾸세요. 고친 순서는 저장되고 지도 번호도 같이 바뀌어요.</p>
+  <p>달력 위에 표 두 개가 나와요. 왼쪽은 <b>이달 매출 · 이달 순수익</b>, 오른쪽은 <b>이달 근무시간 · 이달 이동 km</b>예요. 처음에는 달력 아래에 아무것도 없고, 날짜를 누르면 달력 아래에 그날 매출·지출, 근무시간·주행거리, 순수익(옆 괄호에 순수익 기준 시급)과 동선이 나와요(그날 지출 목록은 따로 안 보여요). 날짜마다 <b>📓 주행 일기</b> 칸이 있어서 그날 요약을 보거나 고칠 수 있고, 지난 날도 <b>💬 Claude에게 말하기 → 📥 Claude 요약 넣기</b>로 채울 수 있어요. 직접 쓴 일기는 앱이 간단히 요약해 위에 붙여요. 달력 위 <b>📓 주행 일기 모아보기</b>를 누르면 적은 일기가 최근 날짜부터 한꺼번에 나와요. <b>주행거리</b> 칸을 누르면 그날 달린 km를 고칠 수 있어요(비우면 자동 계산으로 돌아가요). 동선 지도를 누르면 화면 가득 크게 나오고, 오른쪽 위 <b>✕ 닫기</b>로 돌아와요. 동선 줄에는 시간 없이 <b>도시와 동·읍·면</b>만 나오고, 줄을 누르면 자세한 주소와 회사 이름이 펼쳐져요. 동선 순서가 틀렸으면 줄 왼쪽 <b>▲ ▼</b>로 위아래를 바꾸세요. 고친 순서는 저장되고 지도 번호도 같이 바뀌어요.</p>
   <h3>8. 설정</h3>
   <ul><li><b>몇 분 일찍 도착</b>: 마감·약속보다 몇 분 일찍 닿게 짤지 (지금 5분).</li>
   <li>집 주소, 상하차 시간, 카카오 키, 두 폰 로그인도 여기서 해요.</li>
@@ -306,7 +307,7 @@ body.bars #bHandle{display:none}
   <label>도로 정보가 안 될 때 쓸 평균 속도(km/h)<input id="sSpeed" type="number" min="5" max="90"></label>
   <div class="note">카카오디벨로퍼스 › 플랫폼 키 › JavaScript 키 › JavaScript SDK 도메인에 이 주소를 등록하세요:<br><b id="origin"></b></div>
   <div class="note">로그인하면 합짐·기록·키가 본인 계정 서버에 저장돼 두 폰이 함께 봐요. 로그인 안 하면 이 폰에만 저장돼요.</div>
-  <div class="ver">버전 2026-12-05 v180</div>
+  <div class="ver">버전 2026-12-05 v181</div>
   <div class="btns"><button type="submit" class="pri">저장</button></div>
 </form></dialog>
 
@@ -945,8 +946,8 @@ const MI=[
  {k:'cool',n:'냉각수',km:200000,mo:120,t:'최초 교체 200,000km 또는 10년.'}];
 // odo[날짜]=마칠 때, odo['S'+날짜]=근무 시작할 때
 function lastOdo(before){const ks=Object.keys(odo).filter(d=>/^\d/.test(d)&&(!before||d<before)).sort();return ks.length?{d:ks.at(-1),km:+odo[ks.at(-1)]}:null}
-function dayKm(k){if(!odo[k])return null;const st=odo['S'+k]?+odo['S'+k]:(lastOdo(k)||{}).km;return st!=null?Math.max(0,+odo[k]-st):null}
-function curKm(){const v=Object.entries(odo).filter(([k])=>!/^H/.test(k)).map(([,x])=>+x).filter(x=>x>0);return v.length?Math.max(...v):null}
+function dayKm(k){if(odo['K'+k]!=null&&odo['K'+k]!=='')return +odo['K'+k];if(!odo[k])return null;const st=odo['S'+k]?+odo['S'+k]:(lastOdo(k)||{}).km;return st!=null?Math.max(0,+odo[k]-st):null}
+function curKm(){const v=Object.entries(odo).filter(([k])=>!/^[HK]/.test(k)).map(([,x])=>+x).filter(x=>x>0);return v.length?Math.max(...v):null}
 function mStatus(it){
   const m=maint[it.k],km=curKm();if(!m)return{lvl:'unk',txt:'기록 없음'};
   let left=[],lvl='ok';
@@ -1054,29 +1055,31 @@ function autoStart(){const tk=todayKey();if(!openShift()){shifts.push({start:Dat
 // 집 도착: 근무 끝 + 오늘 정리(번 돈·시간·시급) + 마감 주행거리
 function finishDay(){const tk=todayKey(),o=openShift();if(o){o.end=Date.now();if(o.end-o.start<60000)shifts=shifts.filter(x=>x!==o);saveShifts();workBtn()}
   const st=odo['S'+tk],ex=t=>expenses.filter(x=>x.day===tk&&x.auto==='day-'+t).reduce((a,x)=>a+x.amt,0)||'';
-  $('dayKmIn').value=odo[tk]||'';$('dayHpIn').value=odo['HE'+tk]||'';$('dayFood').value=ex('식비');$('dayPark').value=ex('주차비');$('dayEtc').value=ex('기타');$('dayEtcMemo').value='';$('dayNote').value=noteOf(tk);{const sh=shifts.filter(x=>dkey(x.start)===tk);const hh=d=>{d=new Date(d);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};$('dayT1').value=sh.length?hh(Math.min(...sh.map(x=>x.start))):'';$('dayT2').value=sh.length?hh(Math.max(...sh.map(x=>x.end||Date.now()))):hh(Date.now())}
+  $('dayKmIn').value=odo[tk]||'';if(odo['K'+tk]!=null){$('dayDrv').value=odo['K'+tk];$('dayDrv').dataset.man=1}else{$('dayDrv').value='';$('dayDrv').dataset.man=''}$('dayHpIn').value=odo['HE'+tk]||'';$('dayFood').value=ex('식비');$('dayPark').value=ex('주차비');$('dayEtc').value=ex('기타');$('dayEtcMemo').value='';$('dayNote').value=noteOf(tk);{const sh=shifts.filter(x=>dkey(x.start)===tk);const hh=d=>{d=new Date(d);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};$('dayT1').value=sh.length?hh(Math.min(...sh.map(x=>x.start))):'';$('dayT2').value=sh.length?hh(Math.max(...sh.map(x=>x.end||Date.now()))):hh(Date.now())}
   $('dayKmHint').textContent=st?'':'오늘 시작 주행거리가 없어서, 앱이 기록한 이동 거리로 계산해요.';daySumUpd();$('dDay').showModal();grow($('dayNote'))}
 // 하루 결산 숫자: 번 돈 − (식비·주차·기타·톨비·전기값) = 남은 돈. 전기값 = 오늘 km × 1kWh값 ÷ 1kWh로 가는 km
 let eSeq=0;
 // 하루 끝 창에서 고친 근무 시간 (없으면 null)
 function dayTimes(tk){const a=$('dayT1').value,b=$('dayT2').value;if(!a||!b)return null;const d=new Date(tk+'T00:00'),m=v=>{const[h,mi]=v.split(':').map(Number);return new Date(d.getFullYear(),d.getMonth(),d.getDate(),h,mi).getTime()};let s1=m(a),s2=m(b);if(s2<=s1)s2+=86400000;return{start:s1,end:s2}}
 function dayNums(){const tk=todayKey(),js=dayJobs(tk),earn=js.reduce((a,j)=>a+(+j.fee||0),0),dt=dayTimes(tk),min=dt?(dt.end-dt.start)/60000:dayMin(tk),st=+odo['S'+tk]||0,n=v=>hpVal(v)||0;
-  const end=n($('dayKmIn').value),km=st&&end>=st?end-st:drivenToday(),elec=Math.round(km*(+cfg.elecWon||85)/(+cfg.kmKwh||7));
+  const end=n($('dayKmIn').value),kmAuto=st&&end>=st?end-st:drivenToday(),dv=parseFloat(String($('dayDrv').value).replace(/[^\d.]/g,'')),km=$('dayDrv').dataset.man&&!isNaN(dv)?dv:kmAuto,elec=Math.round(km*(+cfg.elecWon||85)/(+cfg.kmKwh||7));
   const hs=+odo['HS'+tk]||0,he=hpVal($('dayHpIn').value),tollOther=expenses.filter(x=>x.day===tk&&x.type==='톨비'&&x.auto!=='hipass').reduce((a,x)=>a+x.amt,0),toll=tollOther+(hs&&he!=null&&hs>=he?hs-he:expenses.filter(x=>x.day===tk&&x.auto==='hipass').reduce((a,x)=>a+x.amt,0));
   const food=n($('dayFood').value),park=n($('dayPark').value),etc=n($('dayEtc').value),cost=food+park+etc+toll+elec,net=earn-cost,dep=Math.round(km*(cfg.depKm??75)),net2=net-dep;
   return{tk,js,earn,min,km,elec,toll,food,park,etc,cost,net,dep,net2,hr:min>=15?Math.round(net/(min/60)):null,hr2:min>=15?Math.round(net2/(min/60)):null}}
-function daySumUpd(){const d=dayNums();
+function daySumUpd(){const d=dayNums();if(!$('dayDrv').dataset.man)$('dayDrv').value=Math.round(d.km*10)/10;
   $('daySum').innerHTML=`<div><span>오늘 번 돈</span><b>${won(d.earn)}</b></div><div><span>완료한 콜</span><b>${d.js.length}건</b></div><div><span>일한 시간</span><b>${hmDur(d.min)}</b></div><div><span>오늘 달린 거리</span><b>${Math.round(d.km)}km</b></div>`;
   $('dayCost').innerHTML=`<div>⚡ 전기값 ${won(d.elec)} <small>(${Math.round(d.km)}km × ${cfg.elecWon??85}원 ÷ ${cfg.kmKwh??7}km)</small></div><div>🛣 톨비 ${won(d.toll)} · 🍚 식비 ${won(d.food)} · 🅿 주차 ${won(d.park)} · 기타 ${won(d.etc)}</div><div class="net">경비 합계 <b>${won(d.cost)}</b> → 남은 돈 <b class="g">${won(d.net)}</b>${d.hr!=null?` · 시간당 <b class="g">${won(d.hr)}</b>`:''}</div><div>🚗 차량 감가 ${won(d.dep)} <small>(${Math.round(d.km)}km × ${cfg.depKm??75}원)</small></div><div class="net">감가까지 뺀 진짜 남은 돈 <b class="g">${won(d.net2)}</b>${d.hr2!=null?` · 시간당 <b class="g">${won(d.hr2)}</b>`:''}</div>`}
 ['dayT1','dayT2','dayKmIn','dayHpIn','dayFood','dayPark','dayEtc'].forEach(id=>$(id).addEventListener('input',daySumUpd));
+$('dayDrv').addEventListener('input',()=>{$('dayDrv').dataset.man=$('dayDrv').value.trim()?1:'';daySumUpd()});
 $('bDaySkip').onclick=()=>{setNote(todayKey(),$('dayNote').value);$('dDay').close()};
 $('fDay').addEventListener('submit',e=>{e.preventDefault();{const tk=todayKey(),dt=dayTimes(tk);if(dt){shifts=shifts.filter(x=>!(x.end&&dkey(x.start)===tk));shifts.push(dt);shifts.sort((a,b)=>a.start-b.start);if(typeof hoursFix[tk]==='number')delete hoursFix[tk];saveShifts()}}const tk=todayKey(),v=+String($('dayKmIn').value).replace(/[^\d.]/g,'');
   if(v){const st=+odo['S'+tk]||0;if(st&&v<st){toast('시작 주행거리('+st.toLocaleString()+'km)보다 작아요',3500);return}odo[tk]=v;saveCar();const d=dayKm(tk);toast(d!=null?'저장했어요 — 오늘 '+Math.round(d)+'km 달렸어요':'저장했어요',3500)}
+  {const dv=parseFloat(String($('dayDrv').value).replace(/[^\d.]/g,''));if($('dayDrv').dataset.man&&!isNaN(dv))odo['K'+tk]=dv;else delete odo['K'+tk];saveCar()}
   const hp=hpVal($('dayHpIn').value);if(hp!=null){odo['HE'+tk]=hp;saveCar();hpToll(tk)}
   {const d=dayNums();expenses=expenses.filter(x=>!(x.day===tk&&/^day-|^elec$/.test(x.auto||'')));const add=(t,a,m)=>{if(a>0)expenses.push({id:Date.now()*10+(++eSeq%10),day:tk,type:t,amt:a,memo:m||'',auto:t==='충전비'?'elec':'day-'+t})};
    add('식비',d.food);add('주차비',d.park);add('기타',d.etc,$('dayEtcMemo').value.trim());add('충전비',d.elec,Math.round(d.km)+'km 자동 계산');saveExp();
    toast('오늘 남은 돈 '+won(d.net)+' · 감가까지 빼면 '+won(d.net2)+(d.hr2!=null?' (시간당 '+won(d.hr2)+')':''),6000)}
-  setNote(tk,$('dayNote').value);$('dDay').close();if(!$('pCal').hidden)renderCal()});
+  setNote(tk,$('dayNote').value);$('dDay').close();renderDone();if(!$('pCal').hidden)renderCal()});
 const hmDur=m=>{m=Math.round(m);return Math.floor(m/60)+'시간 '+(m%60)+'분'};
 // 주행 일기: 날짜마다 배운 점·기억할 점 (hoursFix['N'+날짜]에 저장 → 두 폰 동기화)
 const noteOf=k=>typeof hoursFix['N'+k]==='string'?hoursFix['N'+k]:'';
@@ -1202,7 +1205,7 @@ function renderDay(){
   const k=selDay,js=dayJobs(k),sum=js.reduce((a,j)=>a+(+j.fee||0),0),mn=dayMin(k),sh=shifts.filter(x=>dkey(x.start)===k);
   $('detail').innerHTML=`<h3>${dlabel(k)}</h3>
     ${(()=>{const c=dayCost(k);return `<div class="mstat"><div><span>매출</span><b>${won(sum)}</b></div><div><span>지출 <small>(식비·전기·감가 등)</small></span><b>-${won(c.total)}</b></div>
-      <div><span>근무시간</span><b>${mn>0?hmDur(mn):'-'}</b></div><div><span>주행거리</span><b>${c.km?Math.round(c.km).toLocaleString()+'km':'-'}</b></div>
+      <div><span>근무시간</span><b>${mn>0?hmDur(mn):'-'}</b></div><div data-kmfix="${k}" style="cursor:pointer"><span>주행거리 <small>✏️ 눌러서 고치기</small></span><b>${c.km?Math.round(c.km).toLocaleString()+'km':'-'}</b></div>
       <div class="netv" style="grid-column:1/-1"><span>순수익</span><b>${won(sum-c.total)}${mn>=15?` <small class="hrs" style="font-size:14px">(시급 ${won(Math.round((sum-c.total)/(mn/60)))})</small>`:''}</b></div></div>`})()}
     <b style="margin-top:6px">📓 주행 일기</b><div id="calSum">${sumBox(k)}</div>
     <div class="row"><button type="button" class="ghost" data-cgo="${k}" style="flex:1">💬 Claude에게 말하기</button><button type="button" class="ghost" data-cput="calNote" style="flex:1">📥 Claude 요약 넣기</button></div>
@@ -1215,6 +1218,9 @@ function renderDay(){
 $('pCal').addEventListener('click',e=>{if(e.target.closest('#bExpOpen')){expOpen=!expOpen;renderCal();return}const x=expClick(e,selDay);if(x==='r'){renderCal();return}if(x)return;const mv=e.target.closest('[data-mv]'),d=e.target.closest('[data-day]');
   if(mv){calM.setMonth(calM.getMonth()+(+mv.dataset.mv));selDay=null;renderCal()}
   if(d){selDay=d.dataset.day;renderCal();setTimeout(()=>$('detail')&&$('detail').scrollIntoView({behavior:'smooth',block:'start'}),80)}
+  {const kf=e.target.closest('[data-kmfix]');if(kf){const k=kf.dataset.kmfix,cur=dayCost(k).km;const v=prompt(dlabel(k)+' 달린 거리(km)를 넣어 주세요.\n비우면 자동 계산으로 돌아가요.',cur?Math.round(cur):'');if(v===null)return;const n=parseFloat(String(v).replace(/[^\d.]/g,''));if(isNaN(n))delete odo['K'+k];else odo['K'+k]=n;saveCar();
+    {const ex=expenses.find(x=>x.day===k&&x.auto==='elec');if(ex){const km=dayCost(k).km;ex.amt=Math.round(km*(+cfg.elecWon||85)/(+cfg.kmKwh||7));ex.memo=Math.round(km)+'km 자동 계산';saveExp()}}
+    renderCal();toast('주행거리를 고쳤어요');return}}
   if(e.target.closest('#bDiary')){$('diaryList').innerHTML=diaryHtml();$('dDiary').showModal();return}
   if(e.target.closest('#dmX')){dayBig(false);return}if(e.target.closest('#dmw')&&!$('dmw').classList.contains('big')){dayBig(true);return}
   const ex=e.target.closest('[data-evx]');if(ex){const d=ex.querySelector('.evd');d.hidden=!d.hidden;return}
@@ -1599,7 +1605,7 @@ function hideHdr(){if(document.querySelector('dialog[open]'))return showHdr(1500
 $('hHandle').onclick=()=>showHdr();$('bHandle').onclick=()=>showHdr();document.querySelector('.tabs').addEventListener('click',()=>showHdr());
 $('hdr').addEventListener('click',()=>showHdr());
 /* ---------- 새 버전 자동 확인 ---------- */
-const VER='v180';
+const VER='v181';
 try{document.getElementById('verTag').textContent=VER}catch(e){}
 async function checkUpdate(){
   try{const r=await fetch('./?nocache='+Date.now(),{cache:'no-store'});const t=await r.text();
