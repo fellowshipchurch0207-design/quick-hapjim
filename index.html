@@ -278,7 +278,7 @@ body.bars #bHandle{display:none}
   <li><b>지도 크게 보기</b>: 지도 아래 가운데의 하얀 막대를 아래로 끌면 지도가 커져요. 5초 동안 지도를 안 만지면 원래 크기로 돌아와요.</li>
   <li><b>[반경]</b> 버튼: 내 위치에서 1~30km 동그라미를 그려요.</li>
   <li><b>회색 길</b>: 오늘 근무 중에 실제로 다닌 길이 지도에 회색으로 남아요.</li>
-  <li><b>🔗 나눠 배송</b>: 한 곳에서 받아 두 곳에 줄 때는 합짐 추가나 [수정] 창의 <b>＋ 배송지 하나 더</b>를 눌러 두 번째 배송지(주소·회사·마감·🌙 내일 여부)를 넣으세요. 두 건으로 나뉘어 카드에 <b>🔗 나눠 배송 1/2, 2/2</b>가 붙고, 금액은 첫 건에만 들어가요(두 번째는 0원). 픽업을 한 번만 완료하면 묶인 짐이 같이 "실음"이 돼요. 이미 실은 짐도 [수정]에서 두 번째 배송지를 넣으면 돼요. 세 곳이면 한 번 더 하면 돼요.</li>
+  <li><b>🔗 나눠 배송</b>: 한 곳에서 받아 두 곳에 줄 때는 합짐 추가나 [수정] 창의 <b>＋ 배송지 하나 더</b>를 눌러 두 번째 배송지(주소·회사·마감·🌙 내일 여부)를 넣으세요. 두 건으로 나뉘어 카드에 <b>🔗 나눠 배송 1/2, 2/2</b>가 붙고, 금액은 <b>묶음의 마지막 배송을 끝낼 때</b> 매출로 잡혀요(먼저 끝낸 건의 금액은 남은 건으로 넘어가요). 픽업을 한 번만 완료하면 묶인 짐이 같이 "실음"이 돼요. 이미 실은 짐도 [수정]에서 두 번째 배송지를 넣으면 돼요. 세 곳이면 한 번 더 하면 돼요.</li>
     <li><b>🌙 내일 배송</b>: 오늘 받아서 내일 전달하는 짐은 합짐 넣을 때 <b>🌙 내일 배송</b>에 체크하세요(배송 마감을 🎤로 "내일 10시"라고 말해도 저절로 체크돼요). 픽업은 오늘 동선에 들어가고, 실은 뒤에는 오늘 동선에서 빠져서 목록 아래 <b>🌙 내일 배송</b> 칸에 모여 있어요. 다음 날이 되면 저절로 그날 동선에 들어가요. 금액은 배송 완료한 날 매출로 잡혀요.</li>
     <li><b>🏠 집으로</b>: 목록 맨 끝에 오늘 끝나는 곳 도착 카드가 생겨요. 끝나는 곳은 근무 시작 때 고르고, 이 카드 안의 <b>[🏠 대전 집] [⛪ 아지트 사귐]</b> 버튼으로 언제든 바꿀 수 있어요(대전→부천, 부천→대전 모두 가능). 배송을 다 끝내도 이 카드는 남아서 [길안내]로 집까지 가고, 도착하면 <b>[🏠 집 도착 · 오늘 끝]</b>을 누르면 근무 종료까지 마무리돼요. 지도에 마지막 곳에서 집까지 하늘색 길이 그려지고, 집 표시 옆에 도착 시각이 붙어요.</li>
   <li><b>🏠 집 도착</b>: 설정에 집 주소를 넣어 두면, 마지막 곳을 마치고 집으로 바로 갈 때 도착 시각과 오늘 총 운행 거리(근무 중 이미 달린 거리 + 지금 위치에서 남은 곳 거쳐 집까지)를 지도 오른쪽 <b>🏠 버튼</b>을 누르면 잠깐 보여줘요.</li></ul>
@@ -316,7 +316,7 @@ body.bars #bHandle{display:none}
   <label>도로 정보가 안 될 때 쓸 평균 속도(km/h)<input id="sSpeed" type="number" min="5" max="90"></label>
   <div class="note">카카오디벨로퍼스 › 플랫폼 키 › JavaScript 키 › JavaScript SDK 도메인에 이 주소를 등록하세요:<br><b id="origin"></b></div>
   <div class="note">로그인하면 합짐·기록·키가 본인 계정 서버에 저장돼 두 폰이 함께 봐요. 로그인 안 하면 이 폰에만 저장돼요.</div>
-  <div class="ver">버전 2026-12-07 v187</div>
+  <div class="ver">버전 2026-12-07 v188</div>
   <div class="btns"><button type="submit" class="pri">저장</button></div>
 </form></dialog>
 
@@ -931,7 +931,7 @@ $('list').addEventListener('click',e=>{
   const d=e.target.closest('[data-job]'),x=e.target.closest('[data-del]');
   if(e.target.closest('#bHomeDone')){LS.set('homeDone',todayKey());homeInfo=null;drawHomeLine();renderList();finishDay();return}
   const je=e.target.closest('[data-jedit]');if(je){openJobEdit(je.dataset.jedit);return}
-  if(d){const j=jobs.find(j=>j.id==d.dataset.job);if(!j)return;const tt=d.dataset.t;if(tt==='P'){j.state='loaded';j.pickedAt=Date.now();if(j.g)jobs.forEach(x=>{if(x!==j&&x.g===j.g&&x.state==='wait'&&x.pick.lat===j.pick.lat&&x.pick.lng===j.pick.lng){x.state='loaded';x.pickedAt=j.pickedAt}})}else if(tt==='D'&&j.round){j.state='back';j.dropAt=Date.now()}else{j.state='done';j.doneAt=Date.now()}d.textContent='처리 중…';working('완료 처리 중…');recordTrack();save();renderDone();toast(d.dataset.t==='P'?'픽업 완료 — 짐이 실렸어요':'배송 완료');recalc()}
+  if(d){const j=jobs.find(j=>j.id==d.dataset.job);if(!j)return;const tt=d.dataset.t;if(tt==='P'){j.state='loaded';j.pickedAt=Date.now();if(j.g)jobs.forEach(x=>{if(x!==j&&x.g===j.g&&x.state==='wait'&&x.pick.lat===j.pick.lat&&x.pick.lng===j.pick.lng){x.state='loaded';x.pickedAt=j.pickedAt}})}else if(tt==='D'&&j.round){j.state='back';j.dropAt=Date.now()}else{j.state='done';j.doneAt=Date.now();grpFee(j)}d.textContent='처리 중…';working('완료 처리 중…');recordTrack();save();renderDone();toast(d.dataset.t==='P'?'픽업 완료 — 짐이 실렸어요':'배송 완료');recalc()}
   if(x){const id=x.dataset.del;delFx(x,()=>{jobs=jobs.filter(j=>j.id!=id);save();recalc()})}
 });
 
@@ -1423,6 +1423,8 @@ $('bDrop2').onclick=()=>{$('drop2W').hidden=false;$('bDrop2').hidden=true;$('iNe
 $('iDrop2').addEventListener('change',()=>{if($('iDrop2').value.trim())look('drop2')});
 $('bDrop2X').onclick=()=>{$('drop2W').hidden=true;$('bDrop2').hidden=false;$('iDrop2').value='';$('iDropCo2').value='';$('fDrop2').textContent=''};
 function drop2Reset(){$('drop2W').hidden=true;$('bDrop2').hidden=false;['iDrop2','iDropCo2','iDue2'].forEach(i=>$(i).value='');$('iNext2').checked=false;$('fDrop2').textContent=''}
+// 🔗 나눠 배송: 금액은 묶음의 마지막 배송을 끝낼 때 받음 → 먼저 끝난 건의 금액은 아직 안 끝난 건으로 넘김
+function grpFee(j){if(!j.g)return;const rest=jobs.filter(x=>x.g===j.g&&x!==j&&x.state!=='done');if(!rest.length||!(+j.fee))return;rest[0].fee=(+rest[0].fee||0)+(+j.fee);j.fee=0}
 function openJobEdit(id){drop2Reset();const j=jobs.find(x=>x.id==id);if(!j)return;editId=j.id;
   $('fAdd').reset();$('bSave').disabled=false;adding=false;$('bJobDel').hidden=true;$('aTitle').textContent='합짐 수정';$('bSave').textContent='저장';$('fAll').className='found';$('fAll').textContent='바꿀 칸만 고치고 저장을 누르세요';
   const ld=j.state==='loaded';found={pick:ld&&!j.pick.addr?null:j.pick,drop:j.drop};
@@ -1451,7 +1453,7 @@ $('fAdd').addEventListener('submit',async e=>{
   const addSib=base=>{if(!two)return;const g=base.g||base.id;base.g=g;const nj={id:Date.now()+1,g,pick:base.pick,pickCo:base.pickCo,pdue:base.pdue,cargo:base.cargo,urgent:base.urgent,drop:d2,dropCo:$('iDropCo2').value.trim(),due:$('iDue2').value||'',fee:0,state:base.state==='wait'?'wait':'loaded'};
     if(base.pickedAt)nj.pickedAt=base.pickedAt;if($('iNext2').checked)nj.dday=dkey(Date.now()+864e5);jobs.push(nj)};
   if(editId!=null){const j=jobs.find(x=>x.id==editId);editId=null;if(j){
-    if(p)j.pick=p;j.drop=d;j.pickCo=$('iPickCo').value.trim();j.dropCo=$('iDropCo').value.trim();j.cargo=$('iCargo').value.trim();j.urgent=$('iUrg').checked;if($('iNext').checked){if(!j.dday)j.dday=dkey(Date.now()+864e5)}else delete j.dday;if($('iRound').checked)j.round=true;else{if(j.round&&j.state==='back'){j.state='done';j.doneAt=j.dropAt||Date.now()}delete j.round}j.due=$('iDue').value||'';j.pdue=$('iPdue').value||'';j.fee=feeVal();
+    if(p)j.pick=p;j.drop=d;j.pickCo=$('iPickCo').value.trim();j.dropCo=$('iDropCo').value.trim();j.cargo=$('iCargo').value.trim();j.urgent=$('iUrg').checked;if($('iNext').checked){if(!j.dday)j.dday=dkey(Date.now()+864e5)}else delete j.dday;if($('iRound').checked)j.round=true;else{if(j.round&&j.state==='back'){j.state='done';j.doneAt=j.dropAt||Date.now()}delete j.round}j.due=$('iDue').value||'';j.pdue=$('iPdue').value||'';{const fv=feeVal();if(j.g){const g=jobs.filter(x=>x.g===j.g);const h=g.find(x=>x.state!=='done'&&+x.fee>0)||(j.state!=='done'?j:g.find(x=>x.state!=='done'))||j;g.forEach(x=>{if(x!==h&&x.state!=='done')x.fee=0});h.fee=fv}else j.fee=fv}
     if(loadedOnly&&j.state==='wait'){j.state='loaded';j.pickedAt=Date.now()}else if(!loadedOnly&&j.state==='loaded'){j.state='wait';delete j.pickedAt}
     addSib(j);manual=null;saveManual();save();$('dAdd').close();working('고치는 중… 순서 다시 짜는 중');recalc()}return}
   LS.set('homeDone','');manual=null;saveManual(); // 새 짐이 들어오면 순서를 처음부터 다시 짜고, 그 뒤에 직접 조정
@@ -1634,7 +1636,7 @@ function hideHdr(){if(document.querySelector('dialog[open]'))return showHdr(1500
 $('hHandle').onclick=()=>showHdr();$('bHandle').onclick=()=>showHdr();document.querySelector('.tabs').addEventListener('click',()=>showHdr());
 $('hdr').addEventListener('click',()=>showHdr());
 /* ---------- 새 버전 자동 확인 ---------- */
-const VER='v187';
+const VER='v188';
 try{document.getElementById('verTag').textContent=VER}catch(e){}
 async function checkUpdate(){
   try{const r=await fetch('./?nocache='+Date.now(),{cache:'no-store'});const t=await r.text();
