@@ -316,7 +316,7 @@ body.bars #bHandle{display:none}
   <label>도로 정보가 안 될 때 쓸 평균 속도(km/h)<input id="sSpeed" type="number" min="5" max="90"></label>
   <div class="note">카카오디벨로퍼스 › 플랫폼 키 › JavaScript 키 › JavaScript SDK 도메인에 이 주소를 등록하세요:<br><b id="origin"></b></div>
   <div class="note">로그인하면 합짐·기록·키가 본인 계정 서버에 저장돼 두 폰이 함께 봐요. 로그인 안 하면 이 폰에만 저장돼요.</div>
-  <div class="ver">버전 2026-12-07 v195</div>
+  <div class="ver">버전 2026-12-07 v196</div>
   <div class="btns"><button type="submit" class="pri">저장</button></div>
 </form></dialog>
 
@@ -621,6 +621,9 @@ function buildStops(){
     if(j.round)st.push({t:'R',job:j,pt:j.pick,pred:di}); // 왕복: 배송지에서 다시 픽업지로
   });
   fixPlanDates();
+  // 🔗 나눠 배송 순서를 직접 정했으면(gord) 그 순서대로만 배송 (앞 배송 → 뒤 배송)
+  const gD={};st.forEach((x,i)=>{if(x.t==='D'&&x.job.g&&x.job.gord!=null)(gD[x.job.g]=gD[x.job.g]||[]).push(i)});
+  Object.values(gD).forEach(a=>{a.sort((p,q)=>st[p].job.gord-st[q].job.gord);for(let k=1;k<a.length;k++)st[a[k]].pred=a[k-1]});
   plans.filter(p=>!p.done&&p.place&&inWindow(p)).forEach(p=>st.push({t:'S',plan:p,job:null,pt:p.place,pred:-1}));
   return st;
 }
@@ -926,7 +929,7 @@ function renderList(km){if(route.some(x=>!x.eta||!x.depart))return; // 계산 �
         ${(()=>{const co=isP||isR?j.pickCo:j.dropCo;return co?`<div class="co">🏢 ${esc(co)}</div>`:''})()}<div class="addr">${esc(full(s.pt))}</div>${jibunHtml(s.pt)}</div>
       ${cargo}
       
-      ${isR?`<div class="loaded">배송지(${j.dropCo?'<b class="cname">'+esc(j.dropCo)+'</b>':esc(nm(j.drop))})에서 출발지로 돌아가기</div>`:!isP?`<div class="loaded">픽업지: ${j.pickCo?'<b class="cname">'+esc(j.pickCo)+'</b> · ':''}${esc(full(j.pick))}</div>`:s.grp&&s.grp.length>1?`<div class="loaded todrop">➡ 배송지 ${s.grp.length}곳${grpOrder(j.g).filter(x=>s.grp.includes(x)).map((x,i,A)=>`<div class="gd">${route.some(r=>r.t==='D'&&r.job===x)?`<span class="gmv"><button type="button" class="ghost" data-gmv="${x.id}" data-d="-1" ${i&&route.some(r=>r.t==='D'&&r.job===A[i-1])?'':'disabled'}>▲</button><button type="button" class="ghost" data-gmv="${x.id}" data-d="1" ${i<A.length-1&&route.some(r=>r.t==='D'&&r.job===A[i+1])?'':'disabled'}>▼</button></span>`:''}${i+1}. ${x.dropCo?'<b class="cname">'+esc(x.dropCo)+'</b> · ':''}${esc(full(x.drop))}${x.dday&&x.dday>todayKey()?' <b>🌙 '+dlabel(x.dday)+'</b>':''}</div>`).join('')}</div>`:`<div class="loaded todrop">➡ 배송지: ${j.dropCo?'<b class="cname">'+esc(j.dropCo)+'</b> · ':''}${esc(full(j.drop))}</div>`}
+      ${isR?`<div class="loaded">배송지(${j.dropCo?'<b class="cname">'+esc(j.dropCo)+'</b>':esc(nm(j.drop))})에서 출발지로 돌아가기</div>`:!isP?`<div class="loaded">픽업지: ${j.pickCo?'<b class="cname">'+esc(j.pickCo)+'</b> · ':''}${esc(full(j.pick))}</div>`:s.grp&&s.grp.length>1?`<div class="loaded todrop">➡ 배송지 ${s.grp.length}곳${grpOrder(j.g).filter(x=>s.grp.includes(x)).map((x,i,A)=>`<div class="gd"><span class="gmv"><button type="button" class="ghost" data-gmv="${x.id}" data-d="-1" ${i?'':'disabled'}>▲</button><button type="button" class="ghost" data-gmv="${x.id}" data-d="1" ${i<A.length-1?'':'disabled'}>▼</button></span>${i+1}. ${x.dropCo?'<b class="cname">'+esc(x.dropCo)+'</b> · ':''}${esc(full(x.drop))}${x.dday&&x.dday>todayKey()?' <b>🌙 '+dlabel(x.dday)+'</b>':''}</div>`).join('')}</div>`:`<div class="loaded todrop">➡ 배송지: ${j.dropCo?'<b class="cname">'+esc(j.dropCo)+'</b> · ':''}${esc(full(j.drop))}</div>`}
       <div class="acts"><button class="ghost sm" data-jedit="${j.id}">수정</button>
         <button class="done" data-job="${j.id}" data-t="${s.t}">${isP?'픽업 완료':isR?'복귀 완료':'배송 완료'}</button>
         <a class="nav" href="${nav}" target="_blank" rel="noopener">길안내</a></div>
@@ -941,14 +944,16 @@ $('list').addEventListener('click',e=>{
     else{const j=jobs.find(j=>j.id==id);if(j){if(t==='R'){j.state='back';delete j.doneAt}else if(t==='D'){j.state='loaded';delete j.doneAt;delete j.dropAt}else{j.state='wait';delete j.pickedAt}save();renderDone()}}
     toast('되돌렸어요');recalc();return}
   const gm=e.target.closest('[data-gmv]');
-  if(gm){const x=jobs.find(j=>j.id==gm.dataset.gmv);if(!x)return;const A=grpOrder(x.g).filter(y=>route.some(r=>r.t==='D'&&r.job===y)),i=A.indexOf(x),k=i+(+gm.dataset.d);if(i<0||k<0||k>=A.length)return;
-    const r=route.slice(),a=r.findIndex(s=>s.t==='D'&&s.job===x),b=r.findIndex(s=>s.t==='D'&&s.job===A[k]);[r[a],r[b]]=[r[b],r[a]];
-    manual=r.map(skey);saveManual();working('순서 바꾸는 중…');recalc();return}
+  if(gm){const x=jobs.find(j=>j.id==gm.dataset.gmv);if(!x)return;const A=grpOrder(x.g),i=A.indexOf(x),k=i+(+gm.dataset.d);if(i<0||k<0||k>=A.length)return;
+    [A[i],A[k]]=[A[k],A[i]];A.forEach((y,n)=>y.gord=n);save(); // 내가 정한 배송 순서 (내일 배송이어도 기억)
+    if(manual){const ka='D:'+A[i].id,kb='D:'+A[k].id,ia=manual.indexOf(ka),ib=manual.indexOf(kb);if(ia>=0&&ib>=0){[manual[ia],manual[ib]]=[manual[ib],manual[ia]];saveManual()}}
+    toast((A[0].dropCo||nm(A[0].drop))+' 먼저 → '+(A[1].dropCo||nm(A[1].drop)));working('순서 바꾸는 중…');recalc();return}
   const gf=e.target.closest('[data-gfirst]');
   if(gf){const x=jobs.find(j=>j.id==gf.dataset.gfirst);if(!x)return;let r=route.slice();
     // 같은 묶음 배송들이 있는 자리 중 가장 앞자리에 이 배송을 넣고, 나머지는 원래 순서대로 뒤로
     const idx=r.map((s,i)=>s.t==='D'&&s.job.g===x.g?i:-1).filter(i=>i>=0);const me=r.findIndex(s=>s.t==='D'&&s.job===x);if(me<0||idx[0]===me)return;
     const ds=idx.map(i=>r[i]),ord=[r[me],...ds.filter(s=>s!==r[me])];idx.forEach((i,n)=>r[i]=ord[n]);
+    {const A=grpOrder(x.g);const B=[x,...A.filter(y=>y!==x)];B.forEach((y,n)=>y.gord=n);save()}
     manual=r.map(skey);saveManual();working('순서 바꾸는 중…');toast((x.dropCo||nm(x.drop))+' 먼저 갖다줘요');recalc();return}
   const mvb=e.target.closest('[data-mv]');
   if(mvb){const k=+mvb.dataset.mv,dd=mvb.dataset.dir;let r=route.slice();
@@ -1463,7 +1468,7 @@ $('bDrop2X').onclick=()=>{$('drop2W').hidden=true;$('bDrop2').hidden=false;$('iD
 function drop2Reset(){$('drop2W').hidden=true;$('bDrop2').hidden=false;['iDrop2','iDropCo2','iDue2'].forEach(i=>$(i).value='');$('iNext2').checked=false;$('fDrop2').textContent=''}
 // 🔗 나눠 배송: 금액은 묶음의 마지막 배송을 끝낼 때 받음 → 먼저 끝난 건의 금액은 아직 안 끝난 건으로 넘김
 // 묶음 안 배송 순서: 오늘 동선에서 먼저 가는 곳이 1번 (오늘 동선에 없으면 뒤로)
-function grpOrder(g){const ri=x=>{const i=route.findIndex(r=>r.t==='D'&&r.job===x);return i<0?1e9+(x.dday?1:0):i};return jobs.filter(x=>x.g===g).sort((a,b)=>ri(a)-ri(b)||a.id-b.id)}
+function grpOrder(g){const G=jobs.filter(x=>x.g===g);if(G.some(x=>x.gord!=null))return G.sort((a,b)=>(a.gord??99)-(b.gord??99)||a.id-b.id);const ri=x=>{const i=route.findIndex(r=>r.t==='D'&&r.job===x);return i<0?1e9+(x.dday?1:0):i};return jobs.filter(x=>x.g===g).sort((a,b)=>ri(a)-ri(b)||a.id-b.id)}
 function grpFee(j){if(!j.g)return;const rest=jobs.filter(x=>x.g===j.g&&x!==j&&x.state!=='done');if(!rest.length||!(+j.fee))return;rest[0].fee=(+rest[0].fee||0)+(+j.fee);j.fee=0}
 function openJobEdit(id){drop2Reset();const j=jobs.find(x=>x.id==id);if(!j)return;editId=j.id;
   $('fAdd').reset();$('bSave').disabled=false;adding=false;$('bJobDel').hidden=true;$('aTitle').textContent='합짐 수정';$('bSave').textContent='저장';$('fAll').className='found';$('fAll').textContent='바꿀 칸만 고치고 저장을 누르세요';
@@ -1676,7 +1681,7 @@ function hideHdr(){if(document.querySelector('dialog[open]'))return showHdr(1500
 $('hHandle').onclick=()=>showHdr();$('bHandle').onclick=()=>showHdr();document.querySelector('.tabs').addEventListener('click',()=>showHdr());
 $('hdr').addEventListener('click',()=>showHdr());
 /* ---------- 새 버전 자동 확인 ---------- */
-const VER='v195';
+const VER='v196';
 try{document.getElementById('verTag').textContent=VER}catch(e){}
 async function checkUpdate(){
   try{const r=await fetch('./?nocache='+Date.now(),{cache:'no-store'});const t=await r.text();
