@@ -247,7 +247,7 @@ body.bars #bHandle{display:none}
   <div class="ofrom" id="viaQuick"></div>
   <label>들를 곳 (주소나 상호)<div class="row"><input id="vPlace" autocomplete="off" placeholder="예) 아지트 사귐, 부천역"><button type="button" class="mic" data-for="vPlace">🎤</button></div><div class="found" id="vFound"></div></label>
   <label>무엇 하러? (선택)<input id="vMemo" autocomplete="off" placeholder="예) 차연 태우기"></label>
-  <div class="hint">동선 중간 알맞은 자리에 끼워 넣어요. 다녀오면 카드의 <b>들렀음</b>을 눌러요.</div>
+  <div class="hint">동선 중간 알맞은 자리에 끼워 넣고, 거기서 5분 머무는 걸로 계산해요. 다녀오면 카드의 <b>들렀음</b>을 눌러요.</div>
   <div class="btns"><button type="button" class="ghost" id="vCancel">취소</button><button type="submit" class="pri">추가</button></div></form></dialog>
 <dialog id="dRing"><h2>내 위치에서 반경</h2><p class="hint" style="margin:0 0 10px">고른 거리만큼 지도에 동그라미를 그려요. 내가 움직이면 따라와요.</p><div class="rgrid"></div><div class="btns" style="margin-top:12px"><button type="button" class="ghost" id="bRingClose">닫기</button></div></dialog>
 <dialog id="dHelp"><div class="dlg help">
@@ -255,7 +255,7 @@ body.bars #bHandle{display:none}
   <h3>1. 하루 시작과 끝</h3>
   <p>그날 <b>첫 합짐을 넣으면 저절로 근무가 시작</b>되고 계기판 주행거리와 <b>오늘 출발지</b>(🏠 대전 집 · ⛪ 아지트 사귐 · 📍 지금 있는 곳 중 하나를 누르기)와 <b>오늘 끝나는 곳</b>(🏠 대전 집 · ⛪ 아지트 사귐)을 물어요. 고른 출발지에서 떠나는 걸로 순서와 시간을 계산하고, 그곳에 도착하거나 첫 픽업을 하면 그때부터는 실제 내 위치로 계산해요. 두 번째 출발지는 <b>⛪ 아지트 사귐(안곡로 203)</b>으로 들어가 있고, 설정에서 바꿀 수 있어요. 그리고 <b>하이패스 잔액</b>을 물어봐요. 퇴근 뒤 차를 안 썼다면 <b>"지난번 종료와 같음"</b>에 체크만 하면 두 칸이 채워져요. 일을 다 마치고 목록 맨 끝 집으로 카드의 <b>[🏠 집 도착 · 오늘 끝]</b>을 누르면 근무가 끝나면서 오늘 번 돈·일한 시간·시간당 수입을 보여주고 <b>근무 시간</b>(시작 ~ 끝 시각, 틀렸으면 고치기)·마감 주행거리·<b>오늘 달린 거리</b>(자동으로 계산돼 들어가고, 틀리면 직접 고치기 — 전기값·감가도 그 km로 다시 계산)·하이패스 잔액·<b>식비·주차비·기타 경비</b>와 <b>📓 오늘 느낀 점·배운 점</b> 칸이 나와요. <b>💬 Claude에게 말하기</b>를 누르면 Claude가 열리고 부탁 글이 미리 채워져 있어요 — 그 바로 아래에 오늘 느낀 점을 편하게 말하고(🎤) 보내면 Claude가 2~4줄로 요약해요. 그 답을 길게 눌러 복사하고 앱으로 돌아와 <b>📥 Claude 요약 넣기</b>를 누르면 요약만 저장돼요(말한 원문은 저장 안 함). 오늘 달린 km로 <b>전기값</b>(설정의 1kWh 값 ÷ 1kWh로 가는 km, 기본 85원·7km)을 저절로 계산해서, 경비를 다 뺀 <b>남은 돈과 시간당</b>을 보여줘요. 달린 km × <b>차량 감가</b>(기본 1km당 75원, 설정에서 변경)도 계산해서 <b>감가까지 뺀 진짜 남은 돈</b>을 따로 보여줘요. 감가는 실제로 나가는 돈이 아니라서 경비로 기록하지는 않아요. 하이패스는 시작 잔액에서 마칠 때 잔액을 뺀 만큼 그날 통행료 경비로 저절로 기록돼요(중간에 충전했다면 완료 탭 경비에서 고치세요). 메뉴의 ▶ 근무 시작 / ■ 종료로 직접 해도 돼요.</p>
   <h3>2. 콜 넣기</h3>
-  <p>지도 오른쪽 맨 아래 <b>📦+</b> 버튼을 눌러요. 지도 위 번호 아래 이름표에는 <b>⬆ 픽업 · 물건 설명</b>처럼 적어 둔 물건 설명이 한글로 같이 나와요(길면 줄임). 지도 왼쪽 아래 <b>⛶</b>를 누르면 지도가 화면 가득 커지고, <b>✕</b>를 누르면 원래대로 돌아와요. 지도 오른쪽 버튼은 위에서부터 <b>🏠 집 도착 · 💰 오늘 수입 · 내 위치 · 반경 · ⚡ 충전소 · 🚏 들렀다 가기 · 📅 일정 추가 · 📦 합짐 추가</b> 순서예요. <b>🚏</b>를 누르고 들를 곳(⛪ 아지트 사귐 같은 버튼이나 주소·상호)을 넣으면 동선 중간 알맞은 자리에 끼워 넣고, 다녀오면 카드의 <b>들렀음</b>을 눌러요(매출·완료 건수에는 안 들어가요). <b>⚡</b>를 누르면 지금 가는 길(실제 도로 경로) 2km 안의 <b>급속</b> 충전소 위치만 지도에 띄워요(완속은 빼요). 일반 급속은 초록 <b>⚡</b>, 고속도로 <b>휴게소</b> 충전소는 파란 <b>🛣⚡</b>로 구분해요. 이름에 '급속'이 안 붙은 급속 충전소는 빠질 수 있어요. 경로를 보고 원하는 ⚡를 누르면 그 충전소 이름·주소와 <b>🧭 길안내</b>가 나와요. ⚡ 버튼을 다시 누르면 꺼져요.</p>
+  <p>지도 오른쪽 맨 아래 <b>📦+</b> 버튼을 눌러요. 지도 위 번호 아래 이름표에는 <b>⬆ 픽업 · 물건 설명</b>처럼 적어 둔 물건 설명이 한글로 같이 나와요(길면 줄임). 지도 왼쪽 아래 <b>⛶</b>를 누르면 지도가 화면 가득 커지고, <b>✕</b>를 누르면 원래대로 돌아와요. 지도 오른쪽 버튼은 위에서부터 <b>🏠 집 도착 · 💰 오늘 수입 · 내 위치 · 반경 · ⚡ 충전소 · 🚏 들렀다 가기 · 📅 일정 추가 · 📦 합짐 추가</b> 순서예요. <b>🚏</b>를 누르고 들를 곳(⛪ 아지트 사귐 같은 버튼이나 주소·상호)을 넣으면 동선 중간 알맞은 자리에 끼워 넣고, 들른 곳에서는 <b>5분</b> 머무는 걸로 계산해요. 다녀오면 카드의 <b>들렀음</b>을 눌러요(매출·완료 건수에는 안 들어가요). <b>⚡</b>를 누르면 지금 가는 길(실제 도로 경로) 2km 안의 <b>급속</b> 충전소 위치만 지도에 띄워요(완속은 빼요). 일반 급속은 초록 <b>⚡</b>, 고속도로 <b>휴게소</b> 충전소는 파란 <b>🛣⚡</b>로 구분해요. 이름에 '급속'이 안 붙은 급속 충전소는 빠질 수 있어요. 경로를 보고 원하는 ⚡를 누르면 그 충전소 이름·주소와 <b>🧭 길안내</b>가 나와요. ⚡ 버튼을 다시 누르면 꺼져요.</p>
   <ul><li><b>픽업지</b>: 누르자마자 마이크가 켜져요. 픽업지 주소를 말하고 <b>■</b>를 누르면 지도에서 찾고, 노란 <b>🧭 카카오맵으로 픽업지 길안내</b> 버튼이 떠요. 바로 출발하고 싶을 때만 누르세요.</li>
   <li><b>이어서 넣기</b>: 카카오맵에 갔다 와도 넣던 내용이 3시간 동안 남아 있어요.</li>
   <li><b>배송지</b>: 옆의 🎤를 누르고 말하거나 손으로 써요.</li>
@@ -326,7 +326,7 @@ body.bars #bHandle{display:none}
   <label>도로 정보가 안 될 때 쓸 평균 속도(km/h)<input id="sSpeed" type="number" min="5" max="90"></label>
   <div class="note">카카오디벨로퍼스 › 플랫폼 키 › JavaScript 키 › JavaScript SDK 도메인에 이 주소를 등록하세요:<br><b id="origin"></b></div>
   <div class="note">로그인하면 합짐·기록·키가 본인 계정 서버에 저장돼 두 폰이 함께 봐요. 로그인 안 하면 이 폰에만 저장돼요.</div>
-  <div class="ver">버전 2026-12-14 v209</div>
+  <div class="ver">버전 2026-12-14 v210</div>
   <div class="btns"><button type="submit" class="pri">저장</button></div>
 </form></dialog>
 
@@ -623,6 +623,8 @@ let track=LS.get('track',{}),trackPushAt=0;
 let plans=LS.get('plans',[]),manual=LS.get('manual',null);
 const saveManual=()=>{LS.set('manual',manual);syncPush('manual')};
 const skey=s=>s.t+':'+(s.job?s.job.id:s.plan.id);
+const VIA_MIN=5; // 🚏 들렀다 가기 머무는 시간(분)
+const dwOf=(s,dw,unit=1)=>s&&s.job&&s.job.via?VIA_MIN*unit:dw;
 const savePlans=()=>{LS.set('plans',plans);syncPush('plans')};
 const todayKey=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 function addDay(k,n){const [Y,M,D]=k.split('-').map(Number),d=new Date(Y,M-1,D+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
@@ -683,7 +685,7 @@ function solve(st){
   for(let i=0;i<n;i++)if(st[i].pred<0){const t=T0(i);val[(1<<i)*n+i]=t+pen(i,t)+wt(i,t);tim[(1<<i)*n+i]=after(i,t)}
   for(let m=1;m<N;m++)for(let i=0;i<n;i++){const k=m*n+i;if(val[k]>=INF)continue;
     for(let j=0;j<n;j++){if(m>>j&1)continue;const p=st[j].pred;if(p>=0&&!(m>>p&1))continue;
-      const t=tim[k]+dw+T(i,j),v=val[k]+dw+T(i,j)+pen(j,t)+wt(j,t),nk=(m|1<<j)*n+j;
+      const di=dwOf(st[i],dw),t=tim[k]+di+T(i,j),v=val[k]+di+T(i,j)+pen(j,t)+wt(j,t),nk=(m|1<<j)*n+j;
       if(v<val[nk]){val[nk]=v;tim[nk]=after(j,t);par[nk]=i}}}
   let bi=0,bv=INF,full=N-1;for(let i=0;i<n;i++)if(val[full*n+i]<bv){bv=val[full*n+i];bi=i}
   const ord=[];let m=full,i=bi;while(i>=0){ord.push(i);const p=par[m*n+i];m&=~(1<<i);i=p}
@@ -795,11 +797,11 @@ function retime(i0){const pb=(+cfg.pbuf||0)*60000,dw=(+cfg.dwell||0)*60000;let t
   for(let i=i0;i<route.length;i++){const s=route[i];t+=s.leg*60000;s.eta=new Date(t);
     if(s.t==='S'){const a=planAt(s.plan,'start').getTime()-pb,b=planAt(s.plan,'end').getTime();s.wait=Math.round((a-t)/60000);s.depart=new Date(Math.max(t,b))}
     else if(s.t==='P'&&schedP(s.job)){const a=dueDate(s.job,'pdue').getTime()-pb;s.wait=Math.round((a-t)/60000);s.depart=new Date(Math.max(t,a)+dw)}
-    else s.depart=new Date(t+dw);t=s.depart.getTime()}}
+    else s.depart=new Date(t+dwOf(s,dw,60000));t=s.depart.getTime()}}
 function jobDl(s){if(!s.job||s.t==='R')return null;const f=s.t==='P'?'pdue':'due';return s.job[f]?dueDate(s.job,f).getTime()-(+cfg.pbuf||0)*60000:null}
 function simLate(k,D){const pb=(+cfg.pbuf||0)*60000,dw=(+cfg.dwell||0)*60000;let t=(k?route[k-1].depart.getTime():Date.now())+D*60000,worst=-1e9,wk=-1;
   for(let i=k;i<route.length;i++){const s=route[i];t+=s.leg*60000;const dl=jobDl(s);if(dl!=null){const l=(t-dl)/60000;if(l>worst){worst=l;wk=i}}
-    if(s.t==='S'){const a=planAt(s.plan,'start').getTime()-pb;t=Math.max(t,a)+Math.max(0,s.depart-Math.max(s.eta,a))}else if(s.t==='P'&&schedP(s.job))t=Math.max(t,dueDate(s.job,'pdue').getTime()-pb)+dw;else t+=dw}
+    if(s.t==='S'){const a=planAt(s.plan,'start').getTime()-pb;t=Math.max(t,a)+Math.max(0,s.depart-Math.max(s.eta,a))}else if(s.t==='P'&&schedP(s.job))t=Math.max(t,dueDate(s.job,'pdue').getTime()-pb)+dw;else t+=dwOf(s,dw,60000)}
   return{worst,wk}}
 function slackAll(){const n=route.length,out=new Array(n).fill(null);
   for(let k=0;k<n;k++){const z=simLate(k,0);if(z.wk<0)continue;
@@ -827,7 +829,7 @@ function slackHtml0(){const b=slackInfo();
 function missCount(r){const pb=(+cfg.pbuf||0)*60000,dw=(+cfg.dwell||0)*60000;let t=Date.now(),prev=org(),n=0;
   r.forEach(s=>{t+=(prev?tmin(prev,s.pt):0)*60000;prev=s.pt;let dl=null,rd=null;
     if(s.t==='S'){rd=planAt(s.plan,'start').getTime()-pb;dl=rd}else if(s.t!=='R'){const f=s.t==='P'?'pdue':'due';if(s.job[f])dl=dueDate(s.job,f).getTime()-pb;if(s.t==='P'&&schedP(s.job))rd=dl}
-    if(dl&&t>dl+60000)n++;if(rd&&t<rd)t=rd;if(s.t==='S')t=Math.max(t,planAt(s.plan,'end').getTime());else t+=dw});return n}
+    if(dl&&t>dl+60000)n++;if(rd&&t<rd)t=rd;if(s.t==='S')t=Math.max(t,planAt(s.plan,'end').getTime());else t+=dwOf(s,dw,60000)});return n}
 let again=false;
 // 작업 중 표시 (렉인지 계산 중인지 알 수 있게)
 let workMsg='';function working(m){workMsg=m;const el=$('working');if(!el)return;el.textContent=m?'⏳ '+m:'';el.hidden=!m}
@@ -866,7 +868,7 @@ async function recalc(fast){
     s.leaveBy=null;s.wait=null;s.target=null;t+=leg*60000;s.eta=new Date(t);prev=s.pt;
     if(s.t==='S'){const a=planAt(s.plan,'start').getTime()-(+cfg.pbuf||0)*60000,b=planAt(s.plan,'end').getTime();s.target=new Date(a);s.wait=Math.round((a-t)/60000);s.leaveBy=new Date(a-leg*60000);s.depart=new Date(Math.max(t,b))}
     else if(s.t==='P'&&schedP(s.job)){const a=dueDate(s.job,'pdue').getTime()-(+cfg.pbuf||0)*60000;s.target=new Date(a);s.wait=Math.round((a-t)/60000);s.leaveBy=new Date(a-leg*60000);s.depart=new Date(Math.max(t,a)+dw*60000)}
-    else s.depart=new Date(t+dw*60000);
+    else s.depart=new Date(t+dwOf(s,dw)*60000);
     t=s.depart.getTime();
   }
   // 노선 순서는 그대로, 배송 마감(15분 전)을 지키도록 일정을 일찍 마치게 조정
@@ -1028,7 +1030,7 @@ function renderList(km){if(route.some(x=>!x.eta||!x.depart))return; // 계산 �
       <div>${cargoIcons(j.cargo)}<div class="kind">${isP?'픽업':isR?'🔁 복귀':'배송'}${j.round&&!isR?'<span class="rnd">왕복</span>':''}${isP&&s.grp&&s.grp.length>1?`<span class="grp">🔗 ${s.grp.length}건 같이 픽업</span>`:j.g?`<span class="grp">🔗 나눠 배송 ${grpOrder(j.g).indexOf(j)+1}/${grpOrder(j.g).length}</span>${s.t==='D'&&grpOrder(j.g).indexOf(j)>0&&grpOrder(j.g).slice(0,grpOrder(j.g).indexOf(j)).some(x=>route.some(r=>r.t==='D'&&r.job===x))?` <button type="button" class="ghost gfirst" data-gfirst="${j.id}">⬆ 여기 먼저</button>`:''}`:''}${j.urgent?'<span class="urgent">급송</span>':''}${!isP&&!isR&&j.fee?`<span class="fee">${won(j.fee)}</span>`:''}${(()=>{const f=isP?'pdue':'due';return !isR&&j[f]?`<a class="due ${s.eta>dueDate(j,f)?'late':''}" href="${nav}" target="_blank" rel="noopener">${j[f]}까지${s.eta>dueDate(j,f)?' · 늦을 수 있음':''} 🧭</a>`:''})()}</div>
         ${s.wait>0?`<div class="eta">${hmd(s.target)}<small>도착 목표 · 예약 픽업</small></div>`:`<div class="eta">${hmd(s.eta)}<small>도착 예정</small></div>`}
         
-        <div class="leg">🚗 ${from} <b>${s.leg}분</b>${k&&route[k-1].t!=='S'?` <span>+ 상하차 ${+cfg.dwell||0}분</span>`:''}${(()=>{const t=lbOf(k,SL);if(!t)return'';const can=k?route[k-1].depart:new Date(),late=Math.round((can-t)/60000);const fromS=k&&route[k-1].t==='S';return late>0&&!fromS?` <span class="lby bad">/ ${+cfg.pbuf||0}분 일찍은 못 감 (${late}분 부족)</span>`:` <span class="lby ${late>0?'bad':''}">/ 늦어도 <b>${hmd(t)}</b> 출발 → <b>${hm(new Date(t.getTime()+s.leg*60000))}</b> 도착${late>0?' (일정 '+late+'분 일찍 마치기)':''}</span>`})()}</div>
+        <div class="leg">🚗 ${from} <b>${s.leg}분</b>${k&&route[k-1].t!=='S'?` <span>+ ${route[k-1].job&&route[k-1].job.via?'들렀다 '+VIA_MIN:'상하차 '+(+cfg.dwell||0)}분</span>`:''}${(()=>{const t=lbOf(k,SL);if(!t)return'';const can=k?route[k-1].depart:new Date(),late=Math.round((can-t)/60000);const fromS=k&&route[k-1].t==='S';return late>0&&!fromS?` <span class="lby bad">/ ${+cfg.pbuf||0}분 일찍은 못 감 (${late}분 부족)</span>`:` <span class="lby ${late>0?'bad':''}">/ 늦어도 <b>${hmd(t)}</b> 출발 → <b>${hm(new Date(t.getTime()+s.leg*60000))}</b> 도착${late>0?' (일정 '+late+'분 일찍 마치기)':''}</span>`})()}</div>
         ${(()=>{const co=isP||isR?j.pickCo:j.dropCo;return co?`<div class="co">🏢 ${esc(co)}</div>`:''})()}<div class="addr">${esc(full(s.pt))}</div>${jibunHtml(s.pt)}</div>
       ${cargo}
       
@@ -1800,7 +1802,7 @@ function hideHdr(){if(document.querySelector('dialog[open]'))return showHdr(1500
 $('hHandle').onclick=()=>showHdr();$('bHandle').onclick=()=>showHdr();document.querySelector('.tabs').addEventListener('click',()=>showHdr());
 $('hdr').addEventListener('click',()=>showHdr());
 /* ---------- 새 버전 자동 확인 ---------- */
-const VER='v209';
+const VER='v210';
 try{document.getElementById('verTag').textContent=VER}catch(e){}
 async function checkUpdate(){
   try{const r=await fetch('./?nocache='+Date.now(),{cache:'no-store'});const t=await r.text();
