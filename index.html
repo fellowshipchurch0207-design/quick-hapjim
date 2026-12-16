@@ -328,7 +328,7 @@ body.bars #bHandle{display:none}
   <label>도로 정보가 안 될 때 쓸 평균 속도(km/h)<input id="sSpeed" type="number" min="5" max="90"></label>
   <div class="note">카카오디벨로퍼스 › 플랫폼 키 › JavaScript 키 › JavaScript SDK 도메인에 이 주소를 등록하세요:<br><b id="origin"></b></div>
   <div class="note">로그인하면 합짐·기록·키가 본인 계정 서버에 저장돼 두 폰이 함께 봐요. 로그인 안 하면 이 폰에만 저장돼요.</div>
-  <div class="ver">버전 2026-12-16 v212</div>
+  <div class="ver">버전 2026-12-16 v213</div>
   <div class="btns"><button type="submit" class="pri">저장</button></div>
 </form></dialog>
 
@@ -732,7 +732,9 @@ function drawHomeLine(){if(homeLine){homeLine.setMap(null);homeLine=null}if(home
 // 남은 곳이 없어도, 오늘 일을 했고 아직 '집 도착'을 안 눌렀으면 지금 위치에서 집으로 가는 카드를 남김
 const homeDoneToday=()=>LS.get('homeDone','')===todayKey();
 // ↩ 집 도착 되돌리기: 잘못 눌렀을 때 — 도착 표시를 지우고, 그때 닫은 근무를 다시 켬
-function homeUndo(){LS.set('homeDone','');const st=LS.get('homeUndo',null);if(st){const x=shifts.find(y=>y.start===st);if(x)delete x.end;else shifts.push({start:st});shifts.sort((a,b)=>a.start-b.start);saveShifts()}LS.set('homeUndo',null);
+function homeUndo(){LS.set('homeDone','');let st=LS.get('homeUndo',null);
+  if(!st&&!openShift()){const L=shifts.filter(x=>x.end&&dkey(x.start)===todayKey()).sort((a,b)=>b.end-a.end)[0];if(L)st=L.start} // 예전 버전에서 눌러 기록이 없으면 오늘 마지막 근무를 다시 켬
+  if(st){const x=shifts.find(y=>y.start===st);if(x)delete x.end;else shifts.push({start:st});shifts.sort((a,b)=>a.start-b.start);saveShifts()}LS.set('homeUndo',null);
   try{$('dDay').open&&$('dDay').close()}catch(e){}workBtn();toast('집 도착을 되돌렸어요 — 근무 이어서 해요');recalc()}
 const homeUndoHtml=()=>homeDoneToday()?'<div class="hundo"><span>🏠 오늘 일을 끝냈어요.</span><button type="button" class="ghost" id="bHomeUndo">↩ 아직 도착 안 했어요 (되돌리기)</button></div>':'';
 document.addEventListener('click',e=>{if(e.target.closest('#bHomeUndo')||e.target.closest('#bDayUndo')){e.preventDefault();homeUndo()}});
@@ -1828,7 +1830,7 @@ function hideHdr(){if(document.querySelector('dialog[open]'))return showHdr(1500
 $('hHandle').onclick=()=>showHdr();$('bHandle').onclick=()=>showHdr();document.querySelector('.tabs').addEventListener('click',()=>showHdr());
 $('hdr').addEventListener('click',()=>showHdr());
 /* ---------- 새 버전 자동 확인 ---------- */
-const VER='v212';
+const VER='v213';
 try{document.getElementById('verTag').textContent=VER}catch(e){}
 async function checkUpdate(){
   try{const r=await fetch('./?nocache='+Date.now(),{cache:'no-store'});const t=await r.text();
