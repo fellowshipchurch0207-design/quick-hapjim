@@ -328,7 +328,7 @@ body.bars #bHandle{display:none}
   <label>도로 정보가 안 될 때 쓸 평균 속도(km/h)<input id="sSpeed" type="number" min="5" max="90"></label>
   <div class="note">카카오디벨로퍼스 › 플랫폼 키 › JavaScript 키 › JavaScript SDK 도메인에 이 주소를 등록하세요:<br><b id="origin"></b></div>
   <div class="note">로그인하면 합짐·기록·키가 본인 계정 서버에 저장돼 두 폰이 함께 봐요. 로그인 안 하면 이 폰에만 저장돼요.</div>
-  <div class="ver">버전 2026-12-16 v213</div>
+  <div class="ver">버전 2026-12-18 v214</div>
   <div class="btns"><button type="submit" class="pri">저장</button></div>
 </form></dialog>
 
@@ -752,7 +752,7 @@ async function roadTimes(pts){
     const d=await r.json();const rt=d.routes&&d.routes[0];
     if(!rt||rt.result_code!==0)return null;
     const path=[];rt.sections.forEach(s=>s.roads.forEach(rd=>{for(let k=0;k<rd.vertexes.length;k+=2)path.push([rd.vertexes[k+1],rd.vertexes[k]])}));
-    return{secs:rt.sections.map(s=>s.duration/60),km:rt.summary.distance/1000,path};
+    return{secs:rt.sections.map(s=>s.duration/60),secKm:rt.sections.map(s=>s.distance/1000),km:rt.summary.distance/1000,path};
   }catch(e){return null}
 }
 
@@ -873,7 +873,7 @@ async function recalc(fast){
     const tg=s.t==='S'?planAt(s.plan,'start').getTime()-(+cfg.pbuf||0)*60000:(s.t==='P'&&schedP(s.job))?dueDate(s.job,'pdue').getTime()-(+cfg.pbuf||0)*60000:null;
     const dep=tg?Math.max(t,tg-leg*60000):t;
     if(!fast&&prev&&cfg.rest&&dep-Date.now()>=30*60000){const f=await futureMin(prev,s.pt,dep);if(my!==gen)return;if(f){s.legNow=leg;leg=f}}
-    s.leg=Math.max(1,Math.round(leg));s.legKm=prev?hav(prev,s.pt)*1.35:null;
+    s.leg=Math.max(1,Math.round(leg));s.legKm=rd&&rd.secKm?rd.secKm[k]:prev?hav(prev,s.pt)*1.35:null;
     s.leaveBy=null;s.wait=null;s.target=null;t+=leg*60000;s.eta=new Date(t);prev=s.pt;
     if(s.t==='S'){const a=planAt(s.plan,'start').getTime()-(+cfg.pbuf||0)*60000,b=planAt(s.plan,'end').getTime();s.target=new Date(a);s.wait=Math.round((a-t)/60000);s.leaveBy=new Date(a-leg*60000);s.depart=new Date(Math.max(t,b))}
     else if(s.t==='P'&&schedP(s.job)){const a=dueDate(s.job,'pdue').getTime()-(+cfg.pbuf||0)*60000;s.target=new Date(a);s.wait=Math.round((a-t)/60000);s.leaveBy=new Date(a-leg*60000);s.depart=new Date(Math.max(t,a)+dw*60000)}
@@ -1021,7 +1021,7 @@ function renderList(km){if(route.some(x=>!x.eta||!x.depart))return; // 계산 �
       return `<div class="stop S ${k?'':'next'}" id="stop-${k}"><div class="numc"><div class="num">${k+1}</div><div class="mv"><button type="button" class="ghost" data-mv="${k}" data-dir="-1" ${k?'':'disabled'}>▲</button><button type="button" class="ghost" data-mv="${k}" data-dir="top" ${k?'':'disabled'} title="맨 위로">⤒</button><button type="button" class="ghost" data-mv="${k}" data-dir="1" ${k<route.length-1?'':'disabled'}>▼</button><button type="button" class="ghost" data-mv="${k}" data-dir="bot" ${k<route.length-1?'':'disabled'} title="맨 아래로">⤓</button></div></div>
       <div><div class="kind">📅 개인 일정</div><div class="place">${esc(p.title||'일정')}</div><div class="ptime" data-pedit="${p.id}">${p.start} ~ ${p.end}</div>${s.cut>0?`<div class="warn bad">⏰ 배송 때문에 <b>${hm(s.depart)}</b>에 마치기 (${s.cut}분 짧게)</div>`:''}
         ${s.wait>0?`<div class="eta">${hm(s.target)}<small>도착 목표</small></div>`:`<div class="eta">${hm(s.eta)}<small>도착 예정</small></div>`}
-        <div class="leg">🚗 ${from} <b>${s.leg}분</b>${(()=>{const t=lbOf(k,SL);if(!t)return'';const can=k?route[k-1].depart:new Date(),late=Math.round((can-t)/60000);const fromS=k&&route[k-1].t==='S';return late>0&&!fromS?` <span class="lby bad">/ ${+cfg.pbuf||0}분 일찍은 못 감 (${late}분 부족)</span>`:` <span class="lby ${late>0?'bad':''}">/ 늦어도 <b>${hmd(t)}</b> 출발 → <b>${hm(new Date(t.getTime()+s.leg*60000))}</b> 도착${late>0?' (일정 '+late+'분 일찍 마치기)':''}</span>`})()}</div>
+        <div class="leg">🚗 ${from} <b>${s.leg}분</b>${s.legKm!=null?` · ${s.legKm<10?s.legKm.toFixed(1):Math.round(s.legKm)}km`:''}${(()=>{const t=lbOf(k,SL);if(!t)return'';const can=k?route[k-1].depart:new Date(),late=Math.round((can-t)/60000);const fromS=k&&route[k-1].t==='S';return late>0&&!fromS?` <span class="lby bad">/ ${+cfg.pbuf||0}분 일찍은 못 감 (${late}분 부족)</span>`:` <span class="lby ${late>0?'bad':''}">/ 늦어도 <b>${hmd(t)}</b> 출발 → <b>${hm(new Date(t.getTime()+s.leg*60000))}</b> 도착${late>0?' (일정 '+late+'분 일찍 마치기)':''}</span>`})()}</div>
         <div class="addr">${esc(full(p.place))}</div>${jibunHtml(p.place)}</div>
       
       
@@ -1039,7 +1039,7 @@ function renderList(km){if(route.some(x=>!x.eta||!x.depart))return; // 계산 �
       <div>${cargoIcons(j.cargo)}<div class="kind">${isP?'픽업':isR?'🔁 복귀':'배송'}${j.round&&!isR?'<span class="rnd">왕복</span>':''}${isP&&s.grp&&s.grp.length>1?`<span class="grp">🔗 ${s.grp.length}건 같이 픽업</span>`:j.g?`<span class="grp">🔗 나눠 배송 ${grpOrder(j.g).indexOf(j)+1}/${grpOrder(j.g).length}</span>${s.t==='D'&&grpOrder(j.g).indexOf(j)>0&&grpOrder(j.g).slice(0,grpOrder(j.g).indexOf(j)).some(x=>route.some(r=>r.t==='D'&&r.job===x))?` <button type="button" class="ghost gfirst" data-gfirst="${j.id}">⬆ 여기 먼저</button>`:''}`:''}${j.urgent?'<span class="urgent">급송</span>':''}${!isP&&!isR&&j.fee?`<span class="fee">${won(j.fee)}</span>`:''}${(()=>{const f=isP?'pdue':'due';return !isR&&j[f]?`<a class="due ${s.eta>dueDate(j,f)?'late':''}" href="${nav}" target="_blank" rel="noopener">${j[f]}까지${s.eta>dueDate(j,f)?' · 늦을 수 있음':''} 🧭</a>`:''})()}</div>
         ${s.wait>0?`<div class="eta">${hmd(s.target)}<small>도착 목표 · 예약 픽업</small></div>`:`<div class="eta">${hmd(s.eta)}<small>도착 예정</small></div>`}
         
-        <div class="leg">🚗 ${from} <b>${s.leg}분</b>${k&&route[k-1].t!=='S'?` <span>+ ${route[k-1].job&&route[k-1].job.via?'들렀다 '+VIA_MIN:'상하차 '+(+cfg.dwell||0)}분</span>`:''}${(()=>{const t=lbOf(k,SL);if(!t)return'';const can=k?route[k-1].depart:new Date(),late=Math.round((can-t)/60000);const fromS=k&&route[k-1].t==='S';return late>0&&!fromS?` <span class="lby bad">/ ${+cfg.pbuf||0}분 일찍은 못 감 (${late}분 부족)</span>`:` <span class="lby ${late>0?'bad':''}">/ 늦어도 <b>${hmd(t)}</b> 출발 → <b>${hm(new Date(t.getTime()+s.leg*60000))}</b> 도착${late>0?' (일정 '+late+'분 일찍 마치기)':''}</span>`})()}</div>
+        <div class="leg">🚗 ${from} <b>${s.leg}분</b>${s.legKm!=null?` · ${s.legKm<10?s.legKm.toFixed(1):Math.round(s.legKm)}km`:''}${k&&route[k-1].t!=='S'?` <span>+ ${route[k-1].job&&route[k-1].job.via?'들렀다 '+VIA_MIN:'상하차 '+(+cfg.dwell||0)}분</span>`:''}${(()=>{const t=lbOf(k,SL);if(!t)return'';const can=k?route[k-1].depart:new Date(),late=Math.round((can-t)/60000);const fromS=k&&route[k-1].t==='S';return late>0&&!fromS?` <span class="lby bad">/ ${+cfg.pbuf||0}분 일찍은 못 감 (${late}분 부족)</span>`:` <span class="lby ${late>0?'bad':''}">/ 늦어도 <b>${hmd(t)}</b> 출발 → <b>${hm(new Date(t.getTime()+s.leg*60000))}</b> 도착${late>0?' (일정 '+late+'분 일찍 마치기)':''}</span>`})()}</div>
         ${(()=>{const co=isP||isR?j.pickCo:j.dropCo;return co?`<div class="co">🏢 ${esc(co)}</div>`:''})()}<div class="addr">${esc(full(s.pt))}</div>${jibunHtml(s.pt)}</div>
       ${cargo}
       
@@ -1830,7 +1830,7 @@ function hideHdr(){if(document.querySelector('dialog[open]'))return showHdr(1500
 $('hHandle').onclick=()=>showHdr();$('bHandle').onclick=()=>showHdr();document.querySelector('.tabs').addEventListener('click',()=>showHdr());
 $('hdr').addEventListener('click',()=>showHdr());
 /* ---------- 새 버전 자동 확인 ---------- */
-const VER='v213';
+const VER='v214';
 try{document.getElementById('verTag').textContent=VER}catch(e){}
 async function checkUpdate(){
   try{const r=await fetch('./?nocache='+Date.now(),{cache:'no-store'});const t=await r.text();
